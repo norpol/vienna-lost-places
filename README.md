@@ -1,8 +1,93 @@
 # Verlorenes Wien · Vienna Lost Places
 
-A public study of Vienna's changing landscape through aerial photography, from 1938 to 2025. The first question is what changed. The second is what can actually be identified from the surviving records.
+[Explore in English](https://norpol.github.io/vienna-lost-places/?lang=en) · [Atlas auf Deutsch](https://norpol.github.io/vienna-lost-places/?lang=de) · [Download the reviewed cases](https://norpol.github.io/vienna-lost-places/places.gpkg)
 
-Ein Forschungsprojekt zum Wandel der Wiener Stadtlandschaft anhand von Luftaufnahmen aus den Jahren 1938 bis 2025. Wir trennen Bildbeobachtungen von historischen Deutungen und halten offene Fragen fest.
+Compare Vienna's aerial photographs from 1938 to 2025. Drag the divider across the map, then select a numbered place to see ten photographs of the same ground, a shaded terrain model and the historical sources. The dates of the photographs bracket visible changes. They rarely establish a demolition date.
+
+Vergleiche Wiener Luftbilder von 1938 bis 2025. Der Regler trennt die beiden Bildjahre. Jeder nummerierte Ort enthält zehn gleich große Ausschnitte, eine Geländeschummerung und Quellen. „Kein Treffer“ bedeutet, dass die geprüften Quellen das Merkmal nicht identifizieren konnten. Auch ein Weg unter dichtem Laub kann noch bestehen.
+
+## What we found
+
+| Case | What changed | What the records establish |
+|---|---|---|
+| [Laaer Wald loop](https://norpol.github.io/vienna-lost-places/?place=laaer-schleife&a=1956&b=2025) | A line bends around a plot in 1956 and 1961. A different layout appears in 1971. | The [municipal history](https://www.geschichtewiki.wien.gv.at/Laaer_Wald) records planting 270,000 trees in 1956–70. The loop itself remains unidentified. A forestry working plan could distinguish a nursery track from a plot boundary. |
+| [Wienerberg roofs](https://norpol.github.io/vienna-lost-places/?place=wienerberg&a=1956&b=2025) | Parallel roofs in 1938, 1956 and 1961 give way to open ground by 1971 and trees by 1992. | The [brickworks](https://www.geschichtewiki.wien.gv.at/Wienerberger_Ziegelfabrik) closed in the 1960s. A works inventory could establish the individual buildings' uses. |
+| [Diagonal in the plantation](https://norpol.github.io/vienna-lost-places/?place=waldpfad&a=1986&b=2025) | A narrow line visible in 1986 and partly in 1992 lies under today's canopy. | No specific identification in the checked material. A gap in planting would look much like a footpath. |
+| [Danube bank](https://norpol.github.io/vienna-lost-places/?place=donauufer&a=1938&b=1956) | A bright strip in 1938 disappears by 1956. | A single sighting. Temporary use or a photographic artefact remains plausible. |
+| [Donauparkhalle](https://norpol.github.io/vienna-lost-places/?place=donauparkhalle&a=1986&b=1992) | The hall is missing in 1992. | A [recorded demolition](https://www.geschichtewiki.wien.gv.at/Donauparkhalle) after the 1990/91 season independently checks the date interval. |
+| [Hauptallee](https://norpol.github.io/vienna-lost-places/?place=hauptallee&a=2024&b=2025) | The avenue appears to disappear in the leafy view. | Seasonal foliage can hide a road that still exists. |
+
+**Simmering, district-level note.** Rows of buildings seen in 1956 and 1961 disappear by 1971. Trees later cover much of the site. Wartime facilities are documented in the area. A connection to these postwar images remains unproven. The precise location, photographs and research notes stay out of public releases.
+
+No observed shape establishes a buried structure, archaeological discovery, monetary value or a right of access. The historical value of the open cases is the question they pose for an archive. Map pins identify comparison areas and may be several metres off.
+
+## Coverage and data
+
+The survey uses 98 MA 41 sheets intersecting all 23 districts. The search mask extends at most 250 m across the city boundary where a sheet and vegetation data continue. Coverage polygons follow the city boundary. The first pass used 1956 and 1992 across the city, with separate 1938 and recent overview mosaics (716 tiles per mosaic). Full processing adds every available date below and both elevation models. Open **Layers → Coverage** and select a sheet to check its processed years and alignment tests. Blank patches, especially in 1938, can occur within a delivered sheet. A processed sheet does not mean every candidate has been manually reviewed.
+
+| Survey data | Nominal sampling in the downloaded examples |
+|---|---|
+| 1938 | 20 cm |
+| 1956, 1981, 1986, 1992 | 50 cm |
+| 1961, 1971, 1976 | 25 cm |
+| 2024 and 2025 colour orthophotos | 15 cm |
+| DGM ground elevation, DOM surface elevation | 1 m and 50 cm |
+
+The map also offers the intervening 2014–23 colour years for visual comparison. The city's live WMTS layer `lb` is a moving reference. The 2025 evidence panels come from dated `op_2025` downloads. The 512 px panels preserve the same ground extent within each case. The map uses the original municipal tiling. Large-scale interpretation requires the original data. Pixel spacing alone says little about positional accuracy.
+
+* Download [CSV](https://norpol.github.io/vienna-lost-places/places.csv), [GeoJSON](https://norpol.github.io/vienna-lost-places/places.geojson), [GeoPackage](https://norpol.github.io/vienna-lost-places/places.gpkg) or [bilingual JSON](https://norpol.github.io/vienna-lost-places/catalogue.json). Coordinates are WGS 84. Each row has an observation, interpretation, source links, a search term and nearby municipal IDs.
+* Inspect [sheet coverage](https://norpol.github.io/vienna-lost-places/coverage.geojson), [registration diagnostics](https://norpol.github.io/vienna-lost-places/alignment.json) and [input URLs, retrieval times, sizes and SHA-256 digests](https://norpol.github.io/vienna-lost-places/sources.json). These are snapshots. Mutable city endpoints can change.
+* The editable [catalogue](data/places.json) contains only reviewed public cases. The unfiltered model queue and precise sensitive locations are excluded from Git and Pages.
+
+## Method
+
+1. **Georeference.** Convert the world file's pixel centre to a corner. Place each orthophoto on a 0.5 m grid in MGI / Austria GK East (EPSG:31256). Preserve offsets on shorter edge sheets. For visual context, stitch separate 1938 and recent overview mosaics in EPSG:3857.
+2. **Check alignment.** Compare contrast-normalized patches at 100 m intervals with the latest processed photo. Reject weak or ambiguous matches. Hold out every fourth match, estimate inliers with RANSAC and apply only a median translation. Require at least 12 matches, 8 training inliers, a shift of at most 8 m and median held-out error at most 3 m. Failed comparisons retain their original world coordinates and receive no alignment bonus. A null error means insufficient evidence. A sheet-wide shift cannot correct local distortions.
+3. **Detect and rank.** Extract bright convex four-sided contours and line segments at least 75 m long. Require at least 70% vegetation outside a 3 m building margin in a neighbourhood. Reject patches with image correlation above 0.4. Rank by size, shape, tree cover, visual change, registration and local terrain variation. Combine detections of the same type within 12 m on one sheet. Compare ground and surface heights where the grids coincide. The rank prioritizes visual review and has no probabilistic interpretation.
+4. **Verify.** Compare the source images at equal scale, examine relief, and look for contrary evidence in the second modern season. Adjacent plots, sports markings, tree shadows and seasonal canopy are common confounders. The atlas distinguishes model leads, contextual comparisons and controls. A single-date sighting is labelled. No precision or recall estimate is implied.
+5. **Check records.** Query seven Vienna cultural layers within 60 m of each point. These cover finds, archaeological observations, roads and dating, historic gardens, water mains and water bodies. Names and object IDs appear in the export. Proximity alone does not establish identity. Check the federal list by text, read relevant municipal histories and search the Wienbibliothek catalogue. Catalogue links are search aids. The search did not exhaust unpublished files, building plans or newspaper collections.
+
+| Status | Meaning |
+|---|---|
+| Documented | An independent source identifies the place. |
+| Partly documented | The site is known, but a specific feature or date remains open. |
+| No match in checked records | The selected layers and texts did not identify this distinct feature. Other documentation may exist. |
+| Inconclusive | The image evidence itself is ambiguous. |
+| False positive | A comparison contradicts the apparent disappearance. |
+
+## Run the atlas
+
+The static site works from the checked-in public data without downloading the survey archives. Use Node 22.12+ and a Chromium installation for browser tests.
+
+```sh
+npm ci
+npm run build
+CHROMIUM=/usr/bin/chromium npm test
+npm run dev
+```
+
+Set `LIVE=1` to test with municipal tiles. Set `SITE=https://norpol.github.io/vienna-lost-places/` to check the published version. Deploy the contents of `docs/` to the root of the `gh-pages` branch.
+
+## Reproduce the survey
+
+Tested with Python 3.12. Run from the repository root. Full downloads are tens of GB and can take hours. The first five sheets cover the original case areas. The Wienerberg case also needs sheet 45_3. Acquisition is cached under `work/`.
+
+```sh
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install -r requirements.txt
+python -m pytest -q
+python -m survey.context
+python -m survey.overview
+python -m survey.sources 5
+python -m survey.analysis --fetch --sheet 45_3
+python -m survey.analysis
+python -m survey.review
+```
+
+For all sheets use `python -m survey.analysis --fetch` and repeat `python -m survey.review`. Add `--evict` to the fetch command to discard downloaded archives after scoring each completed sheet. Keep or retrieve the source sheets for new evidence crops. Open `work/review.gpkg` locally in QGIS. Consult named histories with `python -m survey.archive Laaer_Wald Wienerberger_Ziegelfabrik` and repeat the catalogue searches with `python -m survey.library`.
+
+Edit only reviewed, non-sensitive entries in `data/places.json`. Regenerate changed crops by moving stale images out of `web/public/evidence` before running `python -m survey.evidence`. Then run `python -m survey.publish`, the tests and the web build. Publishing uses the local analysis state, so a subset run produces a subset coverage report.
 
 ## Sources and rights
 

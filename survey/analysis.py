@@ -2,29 +2,34 @@
 The objects are hypotheses. Only separate, visually reviewed records can be published.
 """
 
+import argparse
+import json
+import shutil
+import time
+from zipfile import ZipFile
+
 import cv2 as cv
 import numpy as np
-from zipfile import ZipFile
 from affine import Affine
 from rasterio.features import rasterize
 from skimage.filters import sobel
+
+from .context import TO_GPS, limits, prepare
 from .sources import (
-    raw,
-    WORK,
-    RAW,
-    save,
     HIST,
-    sheets,
-    boundaries,
     LAYERS,
-    fetch,
+    RAW,
+    WORK,
     ThreadPoolExecutor,
+    boundaries,
+    fetch,
+    raw,
+    save,
+    sheets,
 )
-from .context import limits, TO_GPS, prepare
-import time, json, argparse, shutil
 
 cv.setNumThreads(1)
-VERSION = 2
+VERSION = 3
 OUTPUT = WORK / "runs"
 OUTPUT.mkdir(exist_ok=True)
 GREEN = [(0, 168, 56), (0, 230, 76), (190, 255, 211)]
@@ -37,7 +42,9 @@ def read(s, y, reduce=1):
         def entry(ext):
             return z.read(next(n for n in z.namelist() if n.lower().endswith(ext)))
 
-        a, d, b, e, c, f = map(float, entry((".wld", ".jgw", ".tfw")).split())
+        a, d, b, e, c, f = map(
+            float, entry((".wld", ".jgw", ".tfw")).replace(b",", b".").split()
+        )
         tf = Affine(a, b, c, d, e, f) * Affine.translation(-0.5, -0.5)
         mode = (
             cv.IMREAD_UNCHANGED
@@ -171,7 +178,10 @@ def masks(s, row, city):
         else None
     )
     within = rasterize(
-        [city], out_shape=veg.shape, transform=Affine(1, 0, x, 0, -1, y), dtype="uint8"
+        [city.buffer(250)],
+        out_shape=veg.shape,
+        transform=Affine(1, 0, x, 0, -1, y),
+        dtype="uint8",
     )
     valid = (veg > 0) & (within == 1)
     if built is not None:
@@ -265,6 +275,27 @@ def analyse(s, row, city, years):
             str(OUTPUT / (s + "_shade.jpg")),
             cv.resize(shade, (1250, 1250), interpolation=cv.INTER_AREA),
         )
+    heights = None
+    if dem and raw(s, "dom").exists():
+        surface, st = read(s, "dom")
+        if (
+            abs(st.c - tf.c) < 1
+            and abs(st.f - tf.f) < 1
+            and np.allclose(surface.shape, np.array(elevation.shape) * 2, atol=2)
+        ):
+            heights = (
+                cv.resize(
+                    surface,
+                    (elevation.shape[1], elevation.shape[0]),
+                    interpolation=cv.INTER_AREA,
+                )
+                - elevation
+            )
+            heights[(heights < 0) | (heights > 300)] = 0
+            heights = cv.copyMakeBorder(
+                heights, top, 0, left, 0, cv.BORDER_CONSTANT, value=0
+            )
+        del surface
     registrations = {}
     candidates = []
     for y in years:
@@ -323,6 +354,9 @@ def analyse(s, row, city, years):
                     angle=round(ang, 1),
                     trees=round(tree, 2),
                     relief=terrain,
+                    height_m=round(float(np.median(heights[loc])), 1)
+                    if heights is not None
+                    else None,
                     correlation=round(corr, 3),
                     score=score,
                 )
@@ -369,6 +403,7 @@ def run(grid, city, watch=False):
             last = json.loads(dest.read_bytes()) if dest.exists() else {}
             if (
                 len(years) < 10
+                or not raw(s, "dom").exists()
                 or not raw(s, "dgm").exists()
                 or not (RAW / f"{s}_built.png").exists()
             ):
@@ -385,7 +420,7 @@ def run(grid, city, watch=False):
                 continue
             if (
                 watch
-                and last
+                and last.get("version") == VERSION
                 and len(years) not in [2, 4, 6, 10]
                 and 2025 in last["years"]
             ):

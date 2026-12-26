@@ -1,15 +1,16 @@
 """Produce a local review queue. Never publish raw archaeological or model locations."""
 
 import json
+
 import geopandas as gpd
 import numpy as np
 import rasterio
-from rasterio.windows import Window
 from pyproj import Transformer
+from rasterio.windows import Window
+
 from .analysis import OUTPUT
 from .context import INVENTORY
-from .sources import VECTOR, WORK
-from .sources import boundaries, save
+from .sources import VECTOR, WORK, boundaries, save
 
 
 def join(frame):
@@ -17,6 +18,7 @@ def join(frame):
     district = boundaries()
     nearest = district.sindex.nearest(points.geometry, return_all=False)
     frame["district"] = district.iloc[nearest[1]].BEZNR.to_numpy()
+    frame.loc[~points.within(district.union_all()), "district"] = 0
     for name in INVENTORY:
         data = gpd.read_file(VECTOR / (name + ".json")).to_crs(31256)
         pairs = data.sindex.query(points.geometry, predicate="dwithin", distance=60)
@@ -71,7 +73,7 @@ def report():
         + (frame.nearby_records == 0) * 3
         + frame.overview_corr.lt(0.15) * 4
     )
-    frame.sort_values("priority", ascending=False, inplace=True)
+    frame = frame.sort_values("priority", ascending=False)
     frame.to_file(WORK / "review.gpkg", layer="proposals", driver="GPKG")
     frame.drop(columns="geometry").to_csv(WORK / "review.csv", index=False)
     stats = frame.groupby("district").size().to_dict()

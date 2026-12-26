@@ -1,16 +1,18 @@
 """Public contextual layers, fetched separately from aerials."""
 
-from .sources import sheets, vector, RAW, VECTOR, download, ThreadPoolExecutor
 import json
+import urllib.request
+from urllib.parse import urljoin
+
 import cv2
 import geopandas as gpd
 import numpy as np
-from rasterio.features import rasterize
 from affine import Affine
-from pyproj import Transformer
-import urllib.request
 from bs4 import BeautifulSoup
-from urllib.parse import urljoin
+from pyproj import Transformer
+from rasterio.features import rasterize
+
+from .sources import RAW, VECTOR, ThreadPoolExecutor, download, sheets, vector
 
 cv2.setNumThreads(1)
 WMS = "https://data.wien.gv.at/daten/wms?request=GetMap&version=1.1.1"

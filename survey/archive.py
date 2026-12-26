@@ -1,9 +1,11 @@
 """Download public history entries into the private research cache."""
 
-from urllib.parse import quote
-from bs4 import BeautifulSoup
-from .sources import WORK, download, ThreadPoolExecutor
 import sys
+from urllib.parse import quote
+
+from bs4 import BeautifulSoup
+
+from .sources import WORK, ThreadPoolExecutor, download
 
 ARTICLES = WORK / "research"
 ARTICLES.mkdir(exist_ok=True)

@@ -1,8 +1,15 @@
 """City of Vienna MA 41 downloads. Cache immutable receipts independently of raw files."""
 
-from pathlib import Path
-import json, hashlib, time, urllib.request, zipfile, datetime as dt, sys
+import datetime as dt
+import hashlib
+import json
+import sys
+import time
+import urllib.request
+import zipfile
 from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+
 import geopandas as gpd
 from shapely import Point
 

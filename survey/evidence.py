@@ -1,13 +1,15 @@
 """Produce north-up locator crops from survey sheets without changing the source tones."""
 
-from .analysis import read, relief
-from .sources import raw, WORK, YEARS
-from .context import TO_LOCAL
+import json
+from collections import defaultdict
 from pathlib import Path
+
 import cv2 as cv
 import numpy as np
-from collections import defaultdict
-import json
+
+from .analysis import read, relief
+from .context import TO_LOCAL
+from .sources import WORK, YEARS, raw
 
 
 def crops(records, folder, pixels=512, years=YEARS):
