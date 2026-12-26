@@ -92,6 +92,7 @@ const phrases: Record<string, string> = {
   high: t("High", "Hoch"),
   medium: t("Medium", "Mittel"),
   low: t("Low", "Gering"),
+  ground: t("Open ground", "Freiflächen"),
   sport: t("Sport", "Sport"),
   water: t("Water", "Gewässer"),
   path: t("Paths", "Wege"),
@@ -666,6 +667,20 @@ function info() {
         "A second set of parallel roofs appears in 1938. The site has been divided into smaller plots by 1956. The municipal housing authority records barracks built in 1933 and the later redevelopment of the site. The precise location is withheld.",
         "Weitere parallele Dächer sind 1938 zu erkennen. 1956 ist die Fläche kleinteilig parzelliert. Wiener Wohnen dokumentiert 1933 errichtete Baracken und die spätere Neubebauung des Areals. Die genaue Lage bleibt unveröffentlicht.",
       ) +
+      "</p><h3>" +
+      t("District note · Döbling", "Bezirkshinweis · Döbling") +
+      "</h3><p>" +
+      t(
+        "Three parallel strips in the 1938 photograph now lie under trees. The city plans of 1904 and 1912 already outline two of them. The terrain model shows three low ridges here. The reason for their spacing remains open. This comparison concerns the shape of the ground. We have withheld the precise location.",
+        "Drei parallele Streifen im Luftbild von 1938 liegen heute unter Bäumen. Die Stadtpläne von 1904 und 1912 zeigen bereits zwei der Umrisse. Im Geländemodell sind hier drei niedrige Rücken zu sehen. Warum sie in diesen Abständen liegen, bleibt offen. Der Befund betrifft die Geländeform. Die genaue Lage bleibt unveröffentlicht.",
+      ) +
+      "</p><h3>" +
+      t("District note · Donaustadt", "Bezirkshinweis · Donaustadt") +
+      "</h3><p>" +
+      t(
+        "In a protected landscape, three separate clearings show roof-like shapes in 1938. None has a clear counterpart in 1956. Each is a single-date observation. Agricultural shelters or stacks are possible. No checked source identifies them individually. We keep the locations private.",
+        "In einem geschützten Landschaftsraum sind 1938 an drei getrennten Lichtungen dachähnliche Formen zu sehen. 1956 gibt es keine eindeutige Entsprechung. Jede ist nur auf einem Bild zu erkennen. Unterstände oder landwirtschaftliche Stapel sind denkbar. Keine geprüfte Quelle benennt sie einzeln. Die genauen Lagen bleiben unveröffentlicht.",
+      ) +
       '</p><div class="downloads">' +
       [
         "places.geojson",
@@ -674,6 +689,7 @@ function info() {
         "coverage.geojson",
         "sources.json",
         "alignment.json",
+        "summary.json",
       ]
         .map((f) => '<a href="./' + f + '" download>↓ ' + f + "</a>")
         .join("") +

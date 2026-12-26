@@ -194,6 +194,85 @@
     "reading": null
   },
   {
+    "id": "jedlesee",
+    "sheet": "25_4",
+    "lon": 16.379603,
+    "lat": 48.26517,
+    "span": 200,
+    "public": true,
+    "district": 21,
+    "kind": "ground",
+    "status": "unmatched",
+    "confidence": "medium",
+    "first": 1961,
+    "last": 1992,
+    "after": 2024,
+    "title": {
+      "en": "A rectangle in the Jedleseer Aupark",
+      "de": "Ein Rechteck im Jedleseer Aupark"
+    },
+    "observation": {
+      "en": "In 1961 a pale rectangle about 53 × 25 m lies parallel to the street. There is no clear roof shadow. Its edges become irregular in 1971 and 1976. A shrinking patch of light ground is still visible in 1986 and 1992. In 2024 and 2025 trees fill the gap. The dark band at the top marks the sheet edge.",
+      "de": "1961 liegt ein helles Rechteck von etwa 53 × 25 m parallel zur Straße. Ein Dachschatten ist kaum auszumachen. 1971 und 1976 werden die Ränder unregelmäßig. 1986 und 1992 bleibt eine immer kleinere helle Fläche. 2024 und 2025 schließen Bäume die Lücke. Der dunkle Streifen oben markiert den Blattrand."
+    },
+    "context": {
+      "en": "The city’s historic gardens inventory, record 2304, describes the floodplain woodland, paths and a monument. It leaves the rectangle unexplained. Land use changes from PK in 2003 to forest by 2012. A surfaced play area is one possibility. The nearby Jedleseer Prater was gone after the war and its history does not identify this later feature. Check municipal park maintenance plans from the 1960s.",
+      "de": "Das städtische Inventar historischer Gärten, Eintrag 2304, beschreibt Auwald, Wege und ein Denkmal. Das Rechteck bleibt ungeklärt. Auf PK im Jahr 2003 folgt 2012 die Einstufung als Wald. Denkbar ist eine befestigte Spielfläche. Der nahe Jedleseer Prater war nach dem Krieg verschwunden. Seine Geschichte erklärt die spätere Fläche nicht. Pflegepläne der Stadtgärten aus den 1960er-Jahren könnten helfen."
+    },
+    "query": "Jedleseer Aupark",
+    "articles": [
+      "Jedlesee_(Ort)",
+      "Jedleseer_Prater",
+      "Teslagasse"
+    ],
+    "source": "detection",
+    "reading": null
+  },
+  {
+    "id": "venediger-au",
+    "sheet": "35_4",
+    "lon": 16.396159,
+    "lat": 48.21841,
+    "span": 370,
+    "public": true,
+    "district": 2,
+    "kind": "building",
+    "status": "partial",
+    "confidence": "medium",
+    "first": 1938,
+    "last": 1938,
+    "after": 1956,
+    "title": {
+      "en": "The Prater across the street",
+      "de": "Der Prater auf der anderen Straßenseite"
+    },
+    "observation": {
+      "en": "Look north of the broad Ausstellungsstraße. A row of small roofs and larger halls fills the frontage in 1938. By 1956 open spaces break the row. A few buildings remain to the east. By 1961 park paths cross the area. The detector also finds a rectangle in 1956, but the same building cannot be traced across the two dates.",
+      "de": "Nördlich der breiten Ausstellungsstraße stehen 1938 kleine Dächer und größere Hallen dicht an dicht. 1956 unterbrechen Freiflächen die Reihe. Im Osten stehen noch einzelne Gebäude. 1961 durchqueren Parkwege das Gelände. Die Bilderkennung findet auch 1956 ein Rechteck. Ob es dasselbe Gebäude ist, bleibt offen."
+    },
+    "context": {
+      "en": "The 1912 plan labels a Hippodrom and shows numbered plots on this side of the street. The municipal histories place Prater attractions here and record the loss of the Fortuna-Palast (150) and Busch cinema (145) in 1945. Neither name can be assigned to the small roof at the centre. The circa 1946 map repeats older outlines. The 1991 city query failed, so the land-use series starts in 1994 with PK.",
+      "de": "Der Plan von 1912 nennt ein Hippodrom und zeigt nummerierte Parzellen auf dieser Straßenseite. Die Stadtgeschichte belegt hier Praterbetriebe und nennt den Brand des Fortuna-Palasts (150) und des Busch-Kinos (145) 1945. Keiner der Namen lässt sich dem kleinen Dach in der Mitte zuordnen. Die Karte um 1946 übernimmt ältere Umrisse. Die Abfrage für 1991 schlug fehl. Die Nutzungsreihe beginnt daher 1994 mit PK."
+    },
+    "query": "Venediger Au Prater",
+    "articles": [
+      "Aupark_(2)",
+      "Praterhütten",
+      "Fortuna-Palast",
+      "Präuschers_Panoptikum",
+      "Venediger-Au-Park"
+    ],
+    "source": "detection",
+    "reading": null,
+    "landuse_dates": [
+      1994,
+      1997,
+      2003,
+      2012,
+      2024
+    ]
+  },
+  {
     "id": "donauparkhalle",
     "sheet": "36_1",
     "lat": 48.234436,

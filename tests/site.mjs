@@ -99,7 +99,23 @@ try {
     assert.equal(await page.locator("html").getAttribute("lang"), "de");
     await page.click("#back");
     await page.click("#info");
-    assert.equal(await page.locator("dialog a[download]").count(), 6);
+    assert.equal(await page.locator("dialog a[download]").count(), 7);
+    assert.match(await page.locator("dialog").innerText(), /Döbling/);
+    await page.goto(base + "?place=jedlesee&a=1961&b=2025&lang=en");
+    await page.waitForSelector(".gallery");
+    assert.match(
+      await page.locator(".detail small").first().innerText(),
+      /open ground/i,
+    );
+    assert.equal(await page.locator("#left").inputValue(), "1961");
+    assert.equal(await page.locator(".gallery button").count(), 11);
+    await page.goto(base + "?place=venediger-au&a=1938&b=1961&lang=de");
+    await page.waitForSelector(".gallery");
+    assert.match(
+      await page.locator(".detail .meta").first().innerText(),
+      /Nur eine Aufnahme/,
+    );
+    assert.equal(await page.locator(".plans button").count(), 3);
     assert.equal(
       await page.evaluate(() => document.documentElement.scrollWidth),
       width,
