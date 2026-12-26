@@ -136,3 +136,16 @@ def test_screening():
     assert not prioritize(dict(r, trees=0.55))
     assert prioritize(dict(r, trees=0.55, years=[1956, 1961]))
     assert not prioritize(dict(r, kind="axis"))
+
+
+def test_resume_queue(monkeypatch, tmp_path):
+    from survey import acquire
+
+    monkeypatch.setattr(acquire, "LAYERS", [1938, 2025])
+    monkeypatch.setattr(acquire, "raw", lambda s, y: tmp_path / f"{s}-{y}")
+    (tmp_path / "a-1938").write_bytes(b"already downloaded")
+    assert list(acquire.queue(["a", "a", "b"])) == [
+        ("a", 2025),
+        ("b", 1938),
+        ("b", 2025),
+    ]

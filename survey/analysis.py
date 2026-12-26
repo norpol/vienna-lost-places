@@ -386,7 +386,7 @@ def analyse(s, row, city, years):
         reference=ref,
         buildings=building,
         terrain=dem,
-        dom=raw(s, "dom").exists(),
+        dom=heights is not None,
         registration=registrations,
         proposals=unique,
     )
@@ -416,6 +416,10 @@ def run(grid, city, watch=False):
                 and last.get("buildings") == (RAW / f"{s}_built.png").exists()
                 and last.get("terrain") == raw(s, "dgm").exists()
                 and last.get("dom") == raw(s, "dom").exists()
+                and (
+                    not last.get("dom")
+                    or all(p["height_m"] is not None for p in last["proposals"])
+                )
             ):
                 continue
             if (
@@ -464,7 +468,8 @@ if __name__ == "__main__":
             file = OUTPUT / f"{s}.json"
             last = json.loads(file.read_bytes()) if file.exists() else {}
             if (
-                last.get("terrain")
+                last.get("version") == VERSION
+                and last.get("terrain")
                 and last.get("dom")
                 and last.get("buildings")
                 and len(last["years"]) == 10

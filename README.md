@@ -23,7 +23,7 @@ No observed shape establishes a buried structure, archaeological discovery, mone
 
 ## Coverage and data
 
-The survey uses 98 MA 41 sheets intersecting all 23 districts. The search mask extends at most 250 m across the city boundary where a sheet and vegetation data continue. Coverage polygons follow the city boundary. The first pass used 1956 and 1992 across the city, with separate 1938 and recent overview mosaics (716 tiles per mosaic). Full processing adds every available date below and both elevation models. Open **Layers → Coverage** and select a sheet to check its processed years and alignment tests. Blank patches, especially in 1938, can occur within a delivered sheet. A processed sheet does not mean every candidate has been manually reviewed.
+The survey uses 98 MA 41 sheets intersecting all 23 districts. The search mask extends at most 250 m across the city boundary where a sheet and vegetation data continue. Coverage polygons follow the city boundary. The first pass used 1956 and 1992 across the city, with separate 1938 and recent overview mosaics (716 tiles per mosaic). Full-resolution files have now been processed for 1938, 1956, 1992 and 2025 on every sheet. Full processing adds every date below and both elevation models. Open **Layers → Coverage** and select a sheet to check its processed years and alignment tests. Blank patches, especially in 1938, can occur within a delivered sheet. A processed sheet does not mean every candidate has been manually reviewed.
 
 | Survey data | Nominal sampling in the downloaded examples |
 |---|---|
@@ -86,7 +86,9 @@ python -m survey.analysis
 python -m survey.review
 ```
 
-For all sheets use `python -m survey.analysis --fetch` and repeat `python -m survey.review`. Add `--evict` to the fetch command to discard downloaded archives after scoring each completed sheet. Keep or retrieve the source sheets for new evidence crops. Open `work/review.gpkg` locally in QGIS. While archives are cached, `python -m survey.screen` produces private contact sheets for repeat patterns and long, tree-covered rectangles. Consult named histories with `python -m survey.archive Laaer_Wald Wienerberger_Ziegelfabrik` and repeat the catalogue searches with `python -m survey.library`.
+To cache all raw data in a resumable pool, use `python -m survey.acquire` followed by `python -m survey.analysis`. Check the result with `python -m survey.audit --verify`. This checks source digests, survey years, masks, registration attempts and height calculations. The audit requires a complete city run.
+
+For a lower-storage option covering all sheets use `python -m survey.analysis --fetch` and repeat `python -m survey.review`. Add `--evict` to the fetch command to discard downloaded archives after scoring each completed sheet. Keep or retrieve the source sheets for new evidence crops. Open `work/review.gpkg` locally in QGIS. While archives are cached, `python -m survey.screen` produces private contact sheets for repeat patterns and long, tree-covered rectangles. Consult named histories with `python -m survey.archive Laaer_Wald Wienerberger_Ziegelfabrik` and repeat the catalogue searches with `python -m survey.library`.
 
 Edit only reviewed, non-sensitive entries in `data/places.json`. Regenerate changed crops by moving stale images out of `web/public/evidence` before running `python -m survey.evidence`. Then run `python -m survey.history` and `python -m survey.publish`, the tests and the web build. Publishing uses the local analysis state, so a subset run produces a subset coverage report.
 
