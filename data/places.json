@@ -523,5 +523,1507 @@
     ],
     "source": "control",
     "reading": null
+  },
+  {
+    "id": "bellevue",
+    "sheet": "24_4",
+    "lon": 16.319066,
+    "lat": 48.259472,
+    "span": 260,
+    "public": true,
+    "district": 19,
+    "status": "documented",
+    "kind": "building",
+    "first": 1938,
+    "last": 1981,
+    "after": 1986,
+    "articles": [
+      "Bellevue"
+    ],
+    "query": "Schloss Bellevue",
+    "title": {
+      "en": "Two buildings on Bellevuehöhe",
+      "de": "Zwei Bauten auf der Bellevuehöhe"
+    },
+    "observation": {
+      "en": "A long building among trees in 1938 and 1956 gives way to open ground in 1961. A bright angular complex stands there in 1971, 1976 and 1981. Only paths and a clearing remain in 1986.",
+      "de": "Ein langer Bau zwischen Bäumen weicht nach 1956 einer freien Fläche. 1971, 1976 und 1981 steht hier ein heller, abgewinkelter Bau. 1986 sind nur Wege und eine Lichtung zu sehen."
+    },
+    "context": {
+      "en": "The city records the removal of Schloss Bellevue, the opening of a restaurant in 1963 and its demolition in 1982. The land code changes from HG to WS between 1981 and 1985.",
+      "de": "Die Stadt dokumentiert den Abbruch von Schloss Bellevue, die Eröffnung des Ausflugsrestaurants 1963 und dessen Abbruch 1982. Der Nutzungscode wechselt von HG auf WS."
+    },
+    "confidence": "high",
+    "source": "temporal",
+    "reading": null
+  },
+  {
+    "id": "paradies",
+    "sheet": "33_4",
+    "lon": 16.258002,
+    "lat": 48.206926,
+    "span": 260,
+    "public": true,
+    "district": 14,
+    "status": "partial",
+    "kind": "building",
+    "first": 1956,
+    "last": 1992,
+    "after": 2024,
+    "articles": [
+      "Hütteldorfer_Paradies"
+    ],
+    "query": "Hütteldorfer Paradies",
+    "title": {
+      "en": "The lost wing on Hüttelberg",
+      "de": "Der verschwundene Trakt am Hüttelberg"
+    },
+    "observation": {
+      "en": "A long bright wing crosses the wooded slope. A smaller section joins it at an angle. By 2024 the clearing is largely closed.",
+      "de": "Ein langer heller Trakt quert den bewaldeten Hang. Ein kürzerer Teil schließt schräg an. 2024 ist die Lichtung weitgehend zugewachsen."
+    },
+    "context": {
+      "en": "The city describes a restaurant and amusement park followed by a rest home in the 1920s and later use by Kinderfreunde. A site plan could identify the wing. Forest appears in the 2007/08 inventory.",
+      "de": "Die Stadt beschreibt ein Ausflugslokal mit Vergnügungspark, ein Erholungsheim ab den 1920er-Jahren und später die Nutzung durch die Kinderfreunde. Ein Lageplan könnte den Trakt zuordnen. 2007/08 ist Wald erfasst."
+    },
+    "confidence": "medium",
+    "source": "temporal",
+    "reading": null
+  },
+  {
+    "id": "graefweg",
+    "sheet": "24_4",
+    "lon": 16.331458,
+    "lat": 48.245444,
+    "span": 180,
+    "public": true,
+    "district": 19,
+    "status": "partial",
+    "kind": "building",
+    "first": 1956,
+    "last": 1976,
+    "after": 1986,
+    "articles": [
+      "Gräfweg"
+    ],
+    "query": "Gräf Stift Werk",
+    "title": {
+      "en": "The comb of roofs at Gräfweg",
+      "de": "Das Dachraster beim Gräfweg"
+    },
+    "observation": {
+      "en": "Two groups of parallel roofs fill the western edge of the frame. The northern set gives way to paths and a circular feature by 1986. The dark band is the sheet edge.",
+      "de": "Zwei Gruppen paralleler Dächer füllen den westlichen Bildrand. Die nördliche Gruppe weicht bis 1986 Wegen und einer Kreisform. Das dunkle Band ist der Blattrand."
+    },
+    "context": {
+      "en": "The inventory changes from IA in 1981 to WO in 1985 and PK in 1991. Gräfweg commemorates the vehicle makers. The street name alone cannot identify the individual workshops.",
+      "de": "Das Inventar wechselt von IA 1981 über WO 1985 zu PK 1991. Der Gräfweg erinnert an die Fahrzeughersteller. Die einzelnen Werkstätten lassen sich daraus nicht bestimmen."
+    },
+    "confidence": "medium",
+    "source": "temporal",
+    "reading": null
+  },
+  {
+    "id": "park-kino",
+    "sheet": "54_1",
+    "lon": 16.267765,
+    "lat": 48.149735,
+    "span": 260,
+    "public": true,
+    "district": 23,
+    "status": "partial",
+    "kind": "building",
+    "first": 1938,
+    "last": 1961,
+    "after": 1971,
+    "articles": [
+      "Park-Kino"
+    ],
+    "query": "Park Kino Mauer",
+    "title": {
+      "en": "Where Mauer went to the cinema",
+      "de": "Das Kino von Mauer"
+    },
+    "observation": {
+      "en": "The block beside the park contains several roofs in 1956 and 1961. The layout is broken up in 1971. The former street frontage is much greener today.",
+      "de": "1956 und 1961 stehen am Park mehrere Dächer. 1971 ist die Häuserzeile unterbrochen. Heute ist der frühere Straßenrand deutlich grüner."
+    },
+    "context": {
+      "en": "The municipal entry records the destruction of Park-Kino on 10 January 1966, 48 m from this centre. The interval fits. The cinema file WStLA M.Abt. 119, A27, K71 could resolve its exact outline.",
+      "de": "Der Stadtgeschichte zufolge brannte das Park-Kino am 10. Jänner 1966 aus, 48 m von der Bildmitte. Der Zeitraum passt. Der Kinoakt WStLA M.Abt. 119, A27, K71 könnte den genauen Umriss klären."
+    },
+    "confidence": "medium",
+    "source": "temporal",
+    "reading": null
+  },
+  {
+    "id": "resselpark",
+    "sheet": "35_4",
+    "lon": 16.372088,
+    "lat": 48.199753,
+    "span": 260,
+    "public": true,
+    "district": 4,
+    "status": "documented",
+    "kind": "transport",
+    "first": 1938,
+    "last": 1961,
+    "after": 1976,
+    "articles": [
+      "Karlsplatz",
+      "Stadtbahn"
+    ],
+    "query": "Karlsplatz Stadtbahn",
+    "title": {
+      "en": "The open railway at Resselpark",
+      "de": "Die offene Bahn am Resselpark"
+    },
+    "observation": {
+      "en": "A long dark slot with straight parallel sides runs beside the park. Construction dominates the 1971 view. By 1976 the exposed strip has gone.",
+      "de": "Ein langer dunkler Einschnitt mit parallelen Rändern liegt am Park. 1971 dominiert die Baustelle. 1976 ist der offene Streifen verschwunden."
+    },
+    "context": {
+      "en": "The city dates underground station works to 1969–76. The historic gardens inventory names Resselpark. HERIS 40734 covers the pavilions and part of the old line. The railway continued below ground.",
+      "de": "Die Stadt datiert die U-Bahn-Arbeiten auf 1969–76. Das Garteninventar nennt den Resselpark. HERIS 40734 erfasst die Pavillons und einen Teil der alten Strecke. Die Bahn blieb unterirdisch erhalten."
+    },
+    "confidence": "high",
+    "source": "temporal",
+    "reading": null
+  },
+  {
+    "id": "hellerwiese",
+    "sheet": "45_3",
+    "lon": 16.361045,
+    "lat": 48.174574,
+    "span": 260,
+    "public": true,
+    "district": 10,
+    "status": "partial",
+    "kind": "building",
+    "first": 1938,
+    "last": 1986,
+    "after": 1992,
+    "articles": [
+      "Barankapark-Hellerwiese"
+    ],
+    "query": "Barankapark",
+    "title": {
+      "en": "The block at Hellerwiese",
+      "de": "Der Häuserblock an der Hellerwiese"
+    },
+    "observation": {
+      "en": "Narrow roofs and courtyards occupy the block before a broad clearance becomes visible in 1992. Paths and mature trees now divide the interior.",
+      "de": "Schmale Dächer und Höfe füllen den Block. 1992 zeigt sich eine große geräumte Fläche. Heute gliedern Wege und Bäume das Innere."
+    },
+    "context": {
+      "en": "The city links the park name to Baranka and to the Heller brothers, who founded a confectionery factory here in 1890. Individual roofs still need a works plan.",
+      "de": "Die Stadt erklärt den Parknamen mit Baranka und den Brüdern Heller, die hier 1890 eine Süßwarenfabrik gründeten. Zur Zuordnung einzelner Dächer fehlt ein Werksplan."
+    },
+    "confidence": "medium",
+    "source": "temporal",
+    "reading": null
+  },
+  {
+    "id": "wienerberg-reihe",
+    "sheet": "45_3",
+    "lon": 16.34652,
+    "lat": 48.158389,
+    "span": 260,
+    "public": true,
+    "district": 10,
+    "status": "partial",
+    "kind": "building",
+    "first": 1938,
+    "last": 1976,
+    "after": 1981,
+    "articles": [
+      "Wienerberger_Ziegelfabrik",
+      "Friedrich-Adler-Weg"
+    ],
+    "query": "Wienerberg Arbeiterwohnungen",
+    "title": {
+      "en": "A surviving row after the brickworks",
+      "de": "Eine Häuserreihe nach der Ziegelei"
+    },
+    "observation": {
+      "en": "A long bar on the north side of the track outlasts the parallel brickworks roofs farther west. Between 1976 and 1981 the bar disappears. Trees and grass follow.",
+      "de": "Eine lange Zeile nördlich des Wegs überdauert die parallelen Dächer der Ziegelei weiter westlich. Zwischen 1976 und 1981 verschwindet auch sie. Bäume und Wiesen folgen."
+    },
+    "context": {
+      "en": "The works closed in the 1960s. The centre still has code WO in 1981 and UN in 1985. Establish the use of this later survivor from a works housing plan.",
+      "de": "Das Werk schloss in den 1960er-Jahren. 1981 steht hier noch WO, 1985 UN. Ein Werkswohnungsplan könnte die Nutzung dieser länger erhaltenen Zeile klären."
+    },
+    "confidence": "medium",
+    "source": "temporal",
+    "reading": null
+  },
+  {
+    "id": "eibesbrunner",
+    "sheet": "45_3",
+    "lon": 16.336305,
+    "lat": 48.165584,
+    "span": 260,
+    "public": true,
+    "district": 10,
+    "status": "unmatched",
+    "kind": "ground",
+    "first": 1971,
+    "last": 1986,
+    "after": 1992,
+    "articles": [
+      "Innovationsstraße"
+    ],
+    "query": "Wienerberg Eibesbrunnergasse",
+    "title": {
+      "en": "A loop before the playing fields",
+      "de": "Eine Schleife vor den Sportplätzen"
+    },
+    "observation": {
+      "en": "An elongated loop encloses straight rows northeast of the centre in 1971 and 1976. It is still visible in 1986. Rectangular pitches occupy the site today.",
+      "de": "Eine lange Schleife umschließt 1971 und 1976 gerade Reihen nordöstlich der Mitte. 1986 ist sie noch sichtbar. Heute liegen hier rechteckige Spielfelder."
+    },
+    "context": {
+      "en": "LP changes to SP by 1997. The history of Innovationsstraße explains the later development but leaves the loop unnamed. Check an early site circulation plan.",
+      "de": "Bis 1997 wird LP zu SP. Die Geschichte der Innovationsstraße erklärt die spätere Entwicklung, die Schleife bleibt unbenannt. Ein früher Verkehrsplan des Geländes könnte helfen."
+    },
+    "confidence": "medium",
+    "source": "temporal",
+    "reading": null
+  },
+  {
+    "id": "kugygasse",
+    "sheet": "44_3",
+    "lon": 16.293016,
+    "lat": 48.167734,
+    "span": 260,
+    "public": true,
+    "district": 13,
+    "status": "inconclusive",
+    "kind": "ground",
+    "first": 1938,
+    "last": 1956,
+    "after": 1961,
+    "articles": [
+      "Kugygasse"
+    ],
+    "query": "Kugygasse",
+    "title": {
+      "en": "An enclosure near Kugygasse",
+      "de": "Eine Einfriedung bei der Kugygasse"
+    },
+    "observation": {
+      "en": "A dark four-sided outline interrupts the strips in the field. Its edge has faded by 1961. Woodland now extends across the open space.",
+      "de": "Ein dunkler viereckiger Umriss unterbricht die Feldstreifen. 1961 verblasst sein Rand. Heute zieht sich Wald über die Freifläche."
+    },
+    "context": {
+      "en": "The 2024 inventory records forest. A fenced garden or field boundary could produce the same shape. There is no convincing roof shadow.",
+      "de": "Das Inventar 2024 verzeichnet Wald. Ein Gartenzaun oder eine Feldgrenze kann dieselbe Form erzeugen. Ein überzeugender Dachschatten fehlt."
+    },
+    "confidence": "low",
+    "source": "temporal",
+    "reading": null
+  },
+  {
+    "id": "seeschlacht",
+    "sheet": "46_4",
+    "lon": 16.433909,
+    "lat": 48.1686,
+    "span": 180,
+    "public": true,
+    "district": 11,
+    "status": "partial",
+    "kind": "ground",
+    "first": 1938,
+    "last": 1961,
+    "after": 1976,
+    "articles": [
+      "Seeschlachtpark"
+    ],
+    "query": "Seeschlachtpark",
+    "title": {
+      "en": "Before Seeschlachtpark",
+      "de": "Vor dem Seeschlachtpark"
+    },
+    "observation": {
+      "en": "Parallel strips and small rectangular units give way to a building site at the top of the frame in 1971. The middle becomes a planted open space. The left edge is clipped.",
+      "de": "Parallele Streifen und kleine Rechtecke weichen oben im Bild 1971 einer Baustelle. Die Mitte wird zur Grünfläche. Der linke Rand ist angeschnitten."
+    },
+    "context": {
+      "en": "The park was named in 2004 for a local field name. The 2012 survey still distinguishes meadow from the park category recorded in 2024.",
+      "de": "2004 erhielt der Park seinen Namen nach einer Flur. 2012 ist hier noch Wiese erfasst, 2024 eine Parkanlage."
+    },
+    "confidence": "medium",
+    "source": "temporal",
+    "reading": null
+  },
+  {
+    "id": "carminweg",
+    "sheet": "26_3",
+    "lon": 16.422223,
+    "lat": 48.254944,
+    "span": 260,
+    "public": true,
+    "district": 21,
+    "status": "unmatched",
+    "kind": "building",
+    "first": 1938,
+    "last": 1986,
+    "after": 1992,
+    "articles": [
+      "Carminweg"
+    ],
+    "query": "Carminweg",
+    "title": {
+      "en": "The angled strip at Carminweg",
+      "de": "Der schräge Streifen beim Carminweg"
+    },
+    "observation": {
+      "en": "Long narrow structures cross the left half of the 1938 view. A triangular plot with a pale bar survives in 1986. By 1992 its appearance changes and trees later fill the gap.",
+      "de": "Lange schmale Strukturen queren 1938 die linke Bildhälfte. 1986 bleibt ein dreieckiges Grundstück mit hellem Riegel. 1992 verändert es sich, später schließen Bäume die Lücke."
+    },
+    "context": {
+      "en": "The name Carminweg was made official in 1997. The text does not explain the earlier strip. A nursery or agricultural shelter is possible.",
+      "de": "Der Carminweg wurde 1997 amtlich benannt. Der Text erklärt den früheren Streifen nicht. Eine Gärtnerei oder ein Unterstand kommt infrage."
+    },
+    "confidence": "medium",
+    "source": "temporal",
+    "reading": null
+  },
+  {
+    "id": "neu-albern",
+    "sheet": "47_3",
+    "lon": 16.479074,
+    "lat": 48.166214,
+    "span": 260,
+    "public": true,
+    "district": 11,
+    "status": "partial",
+    "kind": "settlement",
+    "first": 1938,
+    "last": 1961,
+    "after": 1976,
+    "articles": [
+      "Neu_Albern"
+    ],
+    "query": "Neu Albern",
+    "title": {
+      "en": "The triangle at Neu Albern",
+      "de": "Das Dreieck von Neu Albern"
+    },
+    "observation": {
+      "en": "Small buildings occupy the triangle inside a curved route. Fewer remain in 1961. Most of the centre has cleared by 1976 and is open today.",
+      "de": "Kleine Bauten liegen im Dreieck einer geschwungenen Straße. 1961 sind es weniger. 1976 ist die Mitte weitgehend geräumt und heute offen."
+    },
+    "context": {
+      "en": "Municipal history places a settlement here by about 1930. A WM to KG change by 1991 records later use. A plot register could identify individual structures.",
+      "de": "Die Stadtgeschichte nennt hier um 1930 eine Siedlung. Der Wechsel von WM zu KG bis 1991 dokumentiert eine spätere Nutzung. Einzelne Bauten wären im Parzellenverzeichnis zu prüfen."
+    },
+    "confidence": "medium",
+    "source": "temporal",
+    "reading": null
+  },
+  {
+    "id": "meischlgasse",
+    "sheet": "54_2",
+    "lon": 16.319374,
+    "lat": 48.14166,
+    "span": 260,
+    "public": true,
+    "district": 23,
+    "status": "unmatched",
+    "kind": "path",
+    "first": 1961,
+    "last": 1992,
+    "after": 2024,
+    "articles": [
+      "Meischlgasse"
+    ],
+    "query": "Meischlgasse Erlaa",
+    "title": {
+      "en": "An oval in a strip field",
+      "de": "Ein Oval im Streifenflur"
+    },
+    "observation": {
+      "en": "A narrow loop and parallel bays appear between fields in 1961 and 1971. A smaller return curve is visible in 1986 and 1992. The site is now open ground.",
+      "de": "Eine schmale Schleife mit parallelen Buchten liegt 1961 und 1971 zwischen Feldern. 1986 und 1992 bleibt eine kleinere Kehre. Heute ist das Gelände offen."
+    },
+    "context": {
+      "en": "LP persists from 1981 to 2003. The old street name Gärtnergasse fits the agricultural setting. Neither identifies the use of the loop.",
+      "de": "LP bleibt von 1981 bis 2003 erhalten. Der alte Straßenname Gärtnergasse passt zur landwirtschaftlichen Umgebung. Die Nutzung der Schleife bleibt offen."
+    },
+    "confidence": "medium",
+    "source": "temporal",
+    "reading": null
+  },
+  {
+    "id": "herzblumenweg",
+    "sheet": "27_4",
+    "lon": 16.502221,
+    "lat": 48.256655,
+    "span": 260,
+    "public": true,
+    "district": 22,
+    "status": "unmatched",
+    "kind": "building",
+    "first": 1938,
+    "last": 1976,
+    "after": 1981,
+    "articles": [
+      "Herzblumenweg"
+    ],
+    "query": "Herzblumenweg Breitenlee",
+    "title": {
+      "en": "A small compound on the bend",
+      "de": "Eine kleine Anlage an der Biegung"
+    },
+    "observation": {
+      "en": "A tight group of roof shapes sits beside the diagonal road in 1938, 1956 and 1961. Part of the outline remains in 1976. In 1981 the road crosses open ground.",
+      "de": "1938, 1956 und 1961 liegt eine dichte Dachgruppe an der schrägen Straße. 1976 bleibt ein Teil des Umrisses. 1981 verläuft die Straße durch offenes Gelände."
+    },
+    "context": {
+      "en": "The municipal record dates the nearby road name to 1954. The centre changes from WM to UN by 1997 and is woodland by 2007/08. A building file could identify the compound.",
+      "de": "Die Stadt datiert den nahen Straßennamen auf 1954. In der Mitte wechselt WM bis 1997 zu UN, 2007/08 ist Wald verzeichnet. Ein Bauakt könnte die Anlage bestimmen."
+    },
+    "confidence": "medium",
+    "source": "temporal",
+    "reading": null
+  },
+  {
+    "id": "huebelpark",
+    "sheet": "44_4",
+    "lon": 16.306192,
+    "lat": 48.16612,
+    "span": 260,
+    "public": true,
+    "district": 12,
+    "status": "partial",
+    "kind": "ground",
+    "first": 1938,
+    "last": 1961,
+    "after": 1976,
+    "articles": [
+      "Franz-Hübel-Park"
+    ],
+    "query": "Franz Hübel Park",
+    "title": {
+      "en": "The narrow plots at Hübelpark",
+      "de": "Schmale Parzellen am Hübelpark"
+    },
+    "observation": {
+      "en": "Two long plot boundaries enclose small pale roofs in the early images. The rows fade beneath tree cover. A path still follows one edge.",
+      "de": "Zwei lange Parzellengrenzen umschließen auf den frühen Bildern kleine helle Dächer. Die Reihen verschwinden unter Bäumen. Ein Weg folgt noch einem Rand."
+    },
+    "context": {
+      "en": "The park name dates only to 2013. The change from HG in 1985 to WL in 1997 predates the naming. A parcel plan could identify the earlier use.",
+      "de": "Der Parkname stammt erst von 2013. Der Wechsel von HG 1985 zu WL 1997 liegt davor. Ein Parzellenplan könnte die frühere Nutzung erklären."
+    },
+    "confidence": "medium",
+    "source": "temporal",
+    "reading": null
+  },
+  {
+    "id": "campingplatzweg",
+    "sheet": "27_1",
+    "lon": 16.483411,
+    "lat": 48.271969,
+    "span": 260,
+    "public": true,
+    "district": 22,
+    "status": "unmatched",
+    "kind": "water",
+    "first": 1956,
+    "last": 1961,
+    "after": 1971,
+    "articles": [
+      "Campingplatzweg"
+    ],
+    "query": "Campingplatzweg Wien",
+    "title": {
+      "en": "Fields under a new shoreline",
+      "de": "Felder unter einer neuen Uferlinie"
+    },
+    "observation": {
+      "en": "Straight boundaries and a small cluster on the left in 1961 disappear as the edge of a water body crosses the lower right. A curved track replaces the old line.",
+      "de": "Gerade Grenzen und eine kleine Gruppe links verschwinden nach 1961, als ein Gewässer rechts unten ins Bild rückt. Ein gebogener Weg ersetzt die alte Linie."
+    },
+    "context": {
+      "en": "The city treats Campingplatzweg as an informal name. The centre is now wooded. The early cluster needs a pre-excavation plan to resolve its function.",
+      "de": "Die Stadt führt Campingplatzweg als nichtamtlichen Namen. Heute ist die Mitte bewaldet. Für die frühe Gruppe wäre ein Plan vor dem Aushub hilfreich."
+    },
+    "confidence": "medium",
+    "source": "temporal",
+    "reading": null
+  },
+  {
+    "id": "petritschgasse",
+    "sheet": "26_2",
+    "lon": 16.436811,
+    "lat": 48.277415,
+    "span": 260,
+    "public": true,
+    "district": 21,
+    "status": "unmatched",
+    "kind": "ground",
+    "first": 1961,
+    "last": 1986,
+    "after": 1992,
+    "articles": [
+      "Petritschgasse",
+      "Gaswerk_Leopoldau"
+    ],
+    "query": "Gaswerk Leopoldau",
+    "title": {
+      "en": "An isolated square in the fields",
+      "de": "Ein einzelnes Quadrat im Feld"
+    },
+    "observation": {
+      "en": "An isolated light pad with small dark objects appears among fields from 1961. A narrow approach reaches it in 1981. The objects thin out by 1992. Trees now occupy the area.",
+      "de": "Ab 1961 erscheint eine helle Fläche mit kleinen dunklen Objekten in Feldern. 1981 führt ein schmaler Zugang dorthin. Bis 1992 werden die Objekte weniger. Heute stehen hier Bäume."
+    },
+    "context": {
+      "en": "EV changes to AC by 1997. The nearby street follows the former gasworks. The checked records do not establish any connection to this pad.",
+      "de": "Bis 1997 wird EV zu AC. Die nahe Straße verläuft am früheren Gaswerk. Ein Zusammenhang mit der Fläche ist in den geprüften Quellen offen."
+    },
+    "confidence": "medium",
+    "source": "temporal",
+    "reading": null
+  },
+  {
+    "id": "schulgarten",
+    "sheet": "36_1",
+    "lon": 16.431088,
+    "lat": 48.242706,
+    "span": 180,
+    "public": true,
+    "district": 22,
+    "status": "documented",
+    "kind": "ground",
+    "first": 1938,
+    "last": 1976,
+    "after": 1986,
+    "articles": [
+      "Schulgarten_Kagran"
+    ],
+    "query": "Schulgarten Kagran",
+    "title": {
+      "en": "The changing beds of Kagran",
+      "de": "Die wechselnden Beete von Kagran"
+    },
+    "observation": {
+      "en": "Straight growing beds cross the early photographs. The layout fragments and a diagonal corridor cuts the lower edge. Mature trees now fill much of the frame.",
+      "de": "Gerade Kulturbeete prägen die frühen Luftbilder. Das Raster zerfällt, ein schräger Korridor schneidet den unteren Rand. Heute füllen Bäume große Teile des Bildes."
+    },
+    "context": {
+      "en": "The school history records redesign in 1959/60 and loss of one hectare to the underground project in 1977. The school garden itself survives.",
+      "de": "Die Schulgeschichte belegt eine Neugestaltung 1959/60 und den Verlust eines Hektars durch den U-Bahn-Bau 1977. Der Schulgarten selbst besteht weiter."
+    },
+    "confidence": "high",
+    "source": "temporal",
+    "reading": null
+  },
+  {
+    "id": "fritschweg",
+    "sheet": "36_3",
+    "lon": 16.424029,
+    "lat": 48.208538,
+    "span": 260,
+    "public": true,
+    "district": 2,
+    "status": "partial",
+    "kind": "sport",
+    "first": 1956,
+    "last": 1976,
+    "after": 1986,
+    "articles": [
+      "Josef-Fritsch-Weg",
+      "Praterstadion"
+    ],
+    "query": "Josef Fritsch Weg Prater",
+    "title": {
+      "en": "A yard beneath the pitches",
+      "de": "Ein Hof unter Sportplätzen"
+    },
+    "observation": {
+      "en": "An irregular group in the triangular corner beside the road persists across several flights. Rectangular courts replace it by 1986.",
+      "de": "Eine unregelmäßige Gruppe im dreieckigen Eck an der Straße erscheint auf mehreren Flügen. Bis 1986 ersetzen rechteckige Sportflächen die Gruppe."
+    },
+    "context": {
+      "en": "The inventory changes from HG in 1981 to SP in 1985. The district has a longer stadium history. The specific yard has no secure name.",
+      "de": "Das Inventar wechselt von HG 1981 zu SP 1985. Die Stadiongeschichte reicht weiter zurück. Der Hof selbst bleibt ohne sichere Bezeichnung."
+    },
+    "confidence": "medium",
+    "source": "temporal",
+    "reading": null
+  },
+  {
+    "id": "wig-sued",
+    "sheet": "56_1",
+    "lon": 16.400543,
+    "lat": 48.148658,
+    "span": 180,
+    "public": true,
+    "district": 10,
+    "status": "partial",
+    "kind": "path",
+    "first": 1976,
+    "last": 1992,
+    "after": 2024,
+    "articles": [
+      "Kurpark_Oberlaa"
+    ],
+    "query": "WIG 1974",
+    "title": {
+      "en": "A garden junction below the pond",
+      "de": "Ein Gartenknoten unter dem Teich"
+    },
+    "observation": {
+      "en": "A small circular space and branching paths south of the pond appear after 1971. The junction widens in 1986. The 2024 canopy conceals its centre.",
+      "de": "Südlich des Teichs entstehen nach 1971 ein kleiner Rundplatz und verzweigte Wege. 1986 ist der Knoten breiter. 2024 verdeckt Laub die Mitte."
+    },
+    "context": {
+      "en": "The site belongs to the 1974 garden show landscape. HERIS 73722 includes path systems and artificial landforms. Leaf cover alone cannot establish removal.",
+      "de": "Das Gelände gehört zur Gartenschau 1974. HERIS 73722 nennt Wege und künstliche Bodenformationen. Belaubung allein belegt keinen Abbau."
+    },
+    "confidence": "medium",
+    "source": "temporal",
+    "reading": null
+  },
+  {
+    "id": "donau-city",
+    "sheet": "36_1",
+    "lon": 16.411962,
+    "lat": 48.236965,
+    "span": 260,
+    "public": true,
+    "district": 22,
+    "status": "partial",
+    "kind": "building",
+    "first": 1971,
+    "last": 1976,
+    "after": 1986,
+    "articles": [
+      "Donaupark",
+      "Saturn-Tower"
+    ],
+    "query": "Donau City",
+    "title": {
+      "en": "A pavilion footprint by Donau City",
+      "de": "Ein Pavillongrundriss bei der Donau City"
+    },
+    "observation": {
+      "en": "A large angular roof appears east of a path in 1971 and 1976. The surrounding path pattern remains visible in 1986 while the roof outline is lost.",
+      "de": "1971 und 1976 liegt ein großes abgewinkeltes Dach östlich eines Wegs. 1986 bleibt das Wegenetz sichtbar, der Dachumriss fehlt."
+    },
+    "context": {
+      "en": "The park history and the later tower locate two different phases. VW gives way to WS by 1991, then to PK. The hall needs an exhibition or estate plan.",
+      "de": "Parkgeschichte und späterer Turm belegen verschiedene Phasen. VW wechselt bis 1991 zu WS, später zu PK. Ein Ausstellungsplan könnte die Halle benennen."
+    },
+    "confidence": "medium",
+    "source": "temporal",
+    "reading": null
+  },
+  {
+    "id": "koenigsmuehle",
+    "sheet": "55_2",
+    "lon": 16.378496,
+    "lat": 48.140754,
+    "span": 260,
+    "public": true,
+    "district": 10,
+    "status": "partial",
+    "kind": "water",
+    "first": 1938,
+    "last": 1956,
+    "after": 1961,
+    "articles": [
+      "Königsmühle",
+      "Liesingbach"
+    ],
+    "query": "Königsmühle",
+    "title": {
+      "en": "A vanished bend near Königsmühle",
+      "de": "Eine verlorene Biegung bei der Königsmühle"
+    },
+    "observation": {
+      "en": "Two curving banks wind past the plots in 1938 and 1956. A straight diagonal channel cuts across the frame in 1961. The modern course bends again.",
+      "de": "1938 und 1956 ziehen sich geschwungene Ufer durch die Parzellen. 1961 schneidet ein gerader Kanal diagonal durchs Bild. Heute biegt der Lauf wieder ab."
+    },
+    "context": {
+      "en": "The mill history records filling the millstream in 1940. A bend still visible in 1956 cannot be assigned to that stream on the date alone. The river underwent separate regulation.",
+      "de": "Die Mühlengeschichte nennt die Zuschüttung des Mühlbachs 1940. Ein 1956 sichtbarer Bogen lässt sich daher nicht allein nach dem Datum zuordnen. Der Fluss wurde eigens reguliert."
+    },
+    "confidence": "medium",
+    "source": "temporal",
+    "reading": null
+  },
+  {
+    "id": "loewyweg",
+    "sheet": "46_3",
+    "lon": 16.406205,
+    "lat": 48.161965,
+    "span": 260,
+    "public": true,
+    "district": 10,
+    "status": "partial",
+    "kind": "settlement",
+    "first": 1981,
+    "last": 1992,
+    "after": 2024,
+    "articles": [
+      "Löwyweg",
+      "Laaer_Berg"
+    ],
+    "query": "Löwygrube",
+    "title": {
+      "en": "Small plots above the pit",
+      "de": "Kleine Parzellen an der Grube"
+    },
+    "observation": {
+      "en": "A compact grid with access lanes appears in 1981. More small structures occupy it in 1992. Only pale divisions in grass remain in 2024.",
+      "de": "1981 erscheint ein dichtes Raster mit Zufahrten. 1992 stehen darin weitere kleine Bauten. 2024 bleiben helle Teilungen im Gras."
+    },
+    "context": {
+      "en": "KG changes to WS by 1997. The nearby road commemorates brick manufacturer Jacob Löwy. That name does not identify the occupants of these later plots.",
+      "de": "KG wird bis 1997 zu WS. Der nahe Weg erinnert an den Ziegelfabrikanten Jacob Löwy. Der Name erklärt die spätere Belegung der Parzellen nicht."
+    },
+    "confidence": "medium",
+    "source": "temporal",
+    "reading": null
+  },
+  {
+    "id": "muehlbreiten",
+    "sheet": "54_2",
+    "lon": 16.307813,
+    "lat": 48.150831,
+    "span": 260,
+    "public": true,
+    "district": 23,
+    "status": "unmatched",
+    "kind": "building",
+    "first": 1938,
+    "last": 1976,
+    "after": 1986,
+    "articles": [
+      "Mühlbreiten"
+    ],
+    "query": "Mühlbreiten Erlaa",
+    "title": {
+      "en": "The glasshouse pattern at Mühlbreiten",
+      "de": "Das Glashausmuster an den Mühlbreiten"
+    },
+    "observation": {
+      "en": "Thin repeated strips transform into wider bright rectangles among field boundaries. A different layout is visible by 1986. The centre is now a leafy open space.",
+      "de": "Schmale Streifen werden zu breiteren hellen Rechtecken zwischen Feldern. 1986 ist die Anordnung verändert. Heute ist die Mitte eine baumbestandene Freifläche."
+    },
+    "context": {
+      "en": "The name preserves an old field name. UN changes to PK by 1991. Horticultural covers are plausible. The operator and construction type remain open.",
+      "de": "Der Straßenname bewahrt einen Flurnamen. Bis 1991 wird UN zu PK. Gartenbauliche Abdeckungen sind denkbar. Betreiber und Bauform bleiben offen."
+    },
+    "confidence": "medium",
+    "source": "temporal",
+    "reading": null
+  },
+  {
+    "id": "leopoldau",
+    "sheet": "26_2",
+    "lon": 16.438954,
+    "lat": 48.271118,
+    "span": 260,
+    "public": true,
+    "district": 21,
+    "status": "partial",
+    "kind": "settlement",
+    "first": 1938,
+    "last": 1961,
+    "after": 1971,
+    "articles": [
+      "Leopoldau,_Erwerbslosensiedlung"
+    ],
+    "query": "Leopoldau Siedlung",
+    "title": {
+      "en": "The lanes of early Leopoldau",
+      "de": "Die alten Gassen von Leopoldau"
+    },
+    "observation": {
+      "en": "A fine network of garden parcels and narrow lanes is visible into 1961. Much larger residential blocks replace the grid by 1971. A planted space remains inside the new layout.",
+      "de": "Ein feines Netz aus Gärten und Gassen bleibt bis 1961 sichtbar. 1971 ersetzen große Wohnblöcke das Raster. Im neuen Grundriss bleibt eine Grünfläche."
+    },
+    "context": {
+      "en": "The city describes a two-stage settlement built in 1932–34 nearby. The history supports the scale and period. Individual plot boundaries need an estate plan.",
+      "de": "Die Stadt beschreibt die nahe Siedlung in zwei Bauphasen 1932–34. Maßstab und Zeitraum passen. Einzelne Grundstücke erfordern einen Siedlungsplan."
+    },
+    "confidence": "medium",
+    "source": "temporal",
+    "reading": null
+  },
+  {
+    "id": "schusslinie",
+    "sheet": "46_2",
+    "lon": 16.437694,
+    "lat": 48.179209,
+    "span": 260,
+    "public": true,
+    "district": 11,
+    "status": "unmatched",
+    "kind": "ground",
+    "first": 1938,
+    "last": 1956,
+    "after": 1961,
+    "articles": [
+      "Schusslinie"
+    ],
+    "query": "Schusslinie Simmeringer Haide",
+    "title": {
+      "en": "Parallel enclosures on the Haide",
+      "de": "Parallele Einfassungen auf der Haide"
+    },
+    "observation": {
+      "en": "A long east–west strip divides narrow rectangles in 1938. A few edges survive into 1956. The centre opens in 1961 and a new pair of loops appears by 1986.",
+      "de": "Ein langer Querstreifen trennt 1938 schmale Rechtecke. Einige Kanten bleiben 1956. Ab 1961 öffnet sich die Mitte, bis 1986 entstehen zwei Schleifen."
+    },
+    "context": {
+      "en": "The street name refers to past exercises on the Haide. It gives no identification of these rectangles. Horticultural beds would give a similar pattern.",
+      "de": "Der Straßenname verweist auf frühere Übungen auf der Haide. Er erklärt die Rechtecke nicht. Gartenbeete ergäben ein ähnliches Muster."
+    },
+    "confidence": "medium",
+    "source": "temporal",
+    "reading": null
+  },
+  {
+    "id": "dammhaufen",
+    "sheet": "46_2",
+    "lon": 16.444453,
+    "lat": 48.19575,
+    "span": 260,
+    "public": true,
+    "district": 2,
+    "status": "unmatched",
+    "kind": "building",
+    "first": 1938,
+    "last": 1992,
+    "after": 2024,
+    "articles": [
+      "Dammhaufen",
+      "Prater"
+    ],
+    "query": "Prater Dammhaufen",
+    "title": {
+      "en": "The forest clearing at Dammhaufen",
+      "de": "Die Lichtung am Dammhaufen"
+    },
+    "observation": {
+      "en": "Several narrow buildings appear in changing positions around a clearing. A pale elongated roof is distinct in 1976 and 1986. By 2024 the canopy has closed.",
+      "de": "Schmale Bauten in wechselnder Lage umgeben eine Lichtung. 1976 und 1986 ist ein helles Langdach deutlich. 2024 ist das Kronendach geschlossen."
+    },
+    "context": {
+      "en": "The name comes from a historic field name. LP changes to WL by 1997. An estate inventory could distinguish a service yard from a garden holding.",
+      "de": "Der Name stammt von einer alten Flurbezeichnung. Bis 1997 wird LP zu WL. Ein Bestandsverzeichnis könnte Betriebshof und Gartenbetrieb unterscheiden."
+    },
+    "confidence": "medium",
+    "source": "temporal",
+    "reading": null
+  },
+  {
+    "id": "gruenhaufen",
+    "sheet": "46_2",
+    "lon": 16.452786,
+    "lat": 48.192864,
+    "span": 260,
+    "public": true,
+    "district": 2,
+    "status": "partial",
+    "kind": "building",
+    "first": 1938,
+    "last": 1992,
+    "after": 2024,
+    "articles": [
+      "Grünhaufenbrücke",
+      "Freudenauer_Hafen"
+    ],
+    "query": "Freudenau Hafen",
+    "title": {
+      "en": "Roofs between the lanes and the river",
+      "de": "Dächer zwischen Fahrbahn und Fluss"
+    },
+    "observation": {
+      "en": "Look along the narrow bank. A group of low roofs appears below the trees in 1956. Light structures persist in 1992. Paths and tree crowns now occupy the strip.",
+      "de": "Am schmalen Ufer liegen 1956 niedrige Dächer unter Bäumen. Helle Bauten bleiben 1992 sichtbar. Heute prägen Wege und Kronen den Streifen."
+    },
+    "context": {
+      "en": "The centre changed from HG in 1991 to PK in 1997. The nearby bridge was built in 1993–94. Its date gives context without establishing why the buildings went.",
+      "de": "Der Nutzungscode wechselt von HG 1991 zu PK 1997. Die nahe Brücke entstand 1993–94. Ein Zusammenhang mit den Abbrüchen bleibt offen."
+    },
+    "confidence": "medium",
+    "source": "temporal",
+    "reading": null
+  },
+  {
+    "id": "pfalzgasse",
+    "sheet": "37_1",
+    "lon": 16.496509,
+    "lat": 48.238857,
+    "span": 260,
+    "public": true,
+    "district": 22,
+    "status": "unmatched",
+    "kind": "building",
+    "first": 1938,
+    "last": 1992,
+    "after": 2024,
+    "articles": [
+      "Pfalzgasse"
+    ],
+    "query": "Pfalzgasse Gärtnerei",
+    "title": {
+      "en": "The isolated court at Pfalzgasse",
+      "de": "Der einzelne Hof bei der Pfalzgasse"
+    },
+    "observation": {
+      "en": "A sheltered plot interrupts long field strips. Three bright sides form a small court in 1971. The enclosure is still clear in 1992. A dark line survives across the grass in 2024.",
+      "de": "Ein umfriedeter Platz unterbricht lange Feldstreifen. Drei helle Seiten bilden 1971 einen kleinen Hof. Die Einfassung ist 1992 deutlich. 2024 bleibt eine dunkle Linie im Gras."
+    },
+    "context": {
+      "en": "The inventory first records open green land in 2007/08 among the editions checked. The court has no secure name. A historical address book may identify the holding.",
+      "de": "Unter den geprüften Ausgaben nennt erstmals 2007/08 Grünland. Der Hof bleibt ohne sichere Bezeichnung. Ein historisches Adressbuch könnte den Betrieb nennen."
+    },
+    "confidence": "medium",
+    "source": "temporal",
+    "reading": null
+  },
+  {
+    "id": "hafenzufahrt",
+    "sheet": "46_2",
+    "lon": 16.451708,
+    "lat": 48.192146,
+    "span": 260,
+    "public": true,
+    "district": 2,
+    "status": "partial",
+    "kind": "building",
+    "first": 1956,
+    "last": 1992,
+    "after": 2024,
+    "articles": [
+      "Freudenauer_Hafen"
+    ],
+    "query": "Freudenau Hafen",
+    "title": {
+      "en": "A disappearing pair of sheds",
+      "de": "Zwei verschwundene Hallen"
+    },
+    "observation": {
+      "en": "Two long parallel roofs run diagonally along the transport corridor in 1956. Smaller structures occupy the same strip in 1992. The southwest side is now wooded.",
+      "de": "Zwei lange parallele Dächer liegen 1956 schräg am Verkehrsband. 1992 stehen kleinere Bauten auf dem Streifen. Heute ist die Südwestseite bewaldet."
+    },
+    "context": {
+      "en": "The municipal port history gives a wider chronology. By 2012 the inventory records meadow here. A shed number or tenant would require a port lease plan.",
+      "de": "Die städtische Hafengeschichte liefert den zeitlichen Rahmen. 2012 ist hier Wiese erfasst. Eine Hallennummer oder einen Pächter könnte ein Pachtplan nennen."
+    },
+    "confidence": "medium",
+    "source": "temporal",
+    "reading": null
+  },
+  {
+    "id": "schorschgasse",
+    "sheet": "33_3",
+    "lon": 16.221949,
+    "lat": 48.205097,
+    "span": 260,
+    "public": true,
+    "district": 14,
+    "status": "unmatched",
+    "kind": "ground",
+    "first": 1981,
+    "last": 1992,
+    "after": 2024,
+    "articles": [
+      "Johann-Schorsch-Gasse"
+    ],
+    "query": "Johann Schorsch Gasse",
+    "title": {
+      "en": "The hook-shaped access lane",
+      "de": "Die hakenförmige Zufahrt"
+    },
+    "observation": {
+      "en": "A pale strip turns back on itself between rectangular yards and a large road junction. The 1992 corner is occupied by a grassy verge today.",
+      "de": "Ein heller Streifen biegt zwischen rechteckigen Höfen und einer großen Kreuzung zurück. Wo 1992 die Ecke lag, ist heute ein Grünstreifen."
+    },
+    "context": {
+      "en": "The centre moves from LP to meadow between the 2003 and 2007/08 inventories. The yard may have served a business on the adjoining road. Its purpose is unresolved.",
+      "de": "Zwischen 2003 und 2007/08 wechselt LP zu Wiese. Der Hof könnte zu einem Betrieb an der Straße gehört haben. Die Funktion bleibt offen."
+    },
+    "confidence": "medium",
+    "source": "temporal",
+    "reading": null
+  },
+  {
+    "id": "zwinzstrasse",
+    "sheet": "34_4",
+    "lon": 16.306437,
+    "lat": 48.206589,
+    "span": 260,
+    "public": true,
+    "district": 16,
+    "status": "unmatched",
+    "kind": "building",
+    "first": 1938,
+    "last": 1938,
+    "after": 1956,
+    "articles": [
+      "Zwinzstraße"
+    ],
+    "query": "Zwinzstraße Ottakring",
+    "title": {
+      "en": "Two pale roofs in Ottakring",
+      "de": "Zwei helle Dächer in Ottakring"
+    },
+    "observation": {
+      "en": "Two light bars sit just south of the street in 1938. By 1956 a single open rectangle dominates the plot. A curved building and planted space follow.",
+      "de": "Zwei helle Riegel liegen 1938 südlich der Straße. 1956 dominiert eine offene rechteckige Fläche. Später entstehen ein geschwungener Bau und Grünflächen."
+    },
+    "context": {
+      "en": "The street record gives no building identity. Only one pre-change survey is available. The 2024 park designation covers the comparison centre.",
+      "de": "Die Straßengeschichte benennt keinen Bau. Vor der Veränderung liegt nur ein Bild vor. 2024 ist die Bildmitte als Park ausgewiesen."
+    },
+    "confidence": "low",
+    "source": "temporal",
+    "reading": null
+  },
+  {
+    "id": "aquaedukt",
+    "sheet": "54_1",
+    "lon": 16.276112,
+    "lat": 48.137509,
+    "span": 260,
+    "public": true,
+    "district": 23,
+    "status": "partial",
+    "kind": "water",
+    "first": 1956,
+    "last": 1986,
+    "after": 2024,
+    "articles": [
+      "Herbert-Mayr-Park",
+      "Liesingbach"
+    ],
+    "query": "Liesingbach Regulierung",
+    "title": {
+      "en": "A roof line on the Liesing",
+      "de": "Eine Dachzeile an der Liesing"
+    },
+    "observation": {
+      "en": "Long light roofs follow the bank through much of the postwar sequence. Their spacing changes in 1992. A belt of trees now separates buildings from the water.",
+      "de": "Lange helle Dächer folgen in den Nachkriegsbildern dem Ufer. 1992 ändern sich die Abstände. Heute trennt ein Baumgürtel Bauten und Wasser."
+    },
+    "context": {
+      "en": "The inventory point falls on the channel. The city dates completion of works in central Liesing to 1969. The roofs are alongside it and need a separate property plan.",
+      "de": "Der Inventarpunkt liegt im Bachbett. Die Stadt datiert das Ende der Regulierung im Zentrum Liesings auf 1969. Für die Dächer daneben wäre ein eigener Grundstücksplan nötig."
+    },
+    "confidence": "medium",
+    "source": "temporal",
+    "reading": null
+  },
+  {
+    "id": "kuhtrift",
+    "sheet": "55_2",
+    "lon": 16.397853,
+    "lat": 48.146681,
+    "span": 220,
+    "public": true,
+    "district": 10,
+    "status": "partial",
+    "kind": "building",
+    "first": 1938,
+    "last": 1961,
+    "after": 1971,
+    "articles": [
+      "Kurpark_Oberlaa",
+      "Johann-Pölzer-Gasse"
+    ],
+    "query": "WIG 1974",
+    "title": {
+      "en": "A farm-shaped plot before the gardens",
+      "de": "Ein Hof vor der Gartenschau"
+    },
+    "observation": {
+      "en": "An angled group of pale roofs and trees holds the centre between open fields. By 1971 a path intersection occupies its place. The park canopy now hides most of it.",
+      "de": "Eine abgewinkelte Gruppe heller Dächer und Bäume liegt zwischen Feldern. 1971 nimmt eine Wegkreuzung ihren Platz ein. Heute verdecken Parkbäume große Teile."
+    },
+    "context": {
+      "en": "The 1974 garden show explains the park landscape. The clearance was visible before opening. A pre-show acquisition plan could identify the earlier group.",
+      "de": "Die Gartenschau 1974 erklärt die Parklandschaft. Schon vor der Eröffnung ist die Räumung sichtbar. Ein Grunderwerbsplan könnte die ältere Gruppe benennen."
+    },
+    "confidence": "medium",
+    "source": "temporal",
+    "reading": null
+  },
+  {
+    "id": "liesingbogen",
+    "sheet": "53_2",
+    "lon": 16.261602,
+    "lat": 48.137141,
+    "span": 260,
+    "public": true,
+    "district": 23,
+    "status": "documented",
+    "kind": "water",
+    "first": 1956,
+    "last": 1992,
+    "after": 2024,
+    "articles": [
+      "Liesingbach",
+      "An_der_Liesing"
+    ],
+    "query": "Liesingbach Regulierung",
+    "title": {
+      "en": "The returning river bend",
+      "de": "Die Rückkehr der Bachbiegung"
+    },
+    "observation": {
+      "en": "A narrow, sharply edged channel replaces an irregular prewar course. It holds its line through 1992. Today a wider, shaded bed curves through the site.",
+      "de": "Ein schmal gefasstes Bett ersetzt den unregelmäßigen Vorkriegslauf. Bis 1992 bleibt die Linie. Heute windet sich ein breiteres beschattetes Bett durch die Fläche."
+    },
+    "context": {
+      "en": "The city describes regulation followed by several phases of restoration. The frame records a change in channel geometry. The records do not date this exact reach.",
+      "de": "Die Stadt beschreibt Regulierung und mehrere Phasen der Renaturierung. Die Bilder zeigen die veränderte Geometrie, das genaue Baujahr dieses Abschnitts bleibt offen."
+    },
+    "confidence": "high",
+    "source": "temporal",
+    "reading": null
+  },
+  {
+    "id": "wienerfeld",
+    "sheet": "45_3",
+    "lon": 16.358617,
+    "lat": 48.156768,
+    "span": 260,
+    "public": true,
+    "district": 10,
+    "status": "unmatched",
+    "kind": "building",
+    "first": 1956,
+    "last": 1961,
+    "after": 1971,
+    "articles": [
+      "Salvator_am_Wienerfeld",
+      "Wienerberger_Ziegelfabrik"
+    ],
+    "query": "Wienerfeld Ziegelwerk",
+    "title": {
+      "en": "A long roof beside Wienerfeld",
+      "de": "Ein langes Dach beim Wienerfeld"
+    },
+    "observation": {
+      "en": "A long pale roof crosses the upper part of the 1956 frame. In 1961 the footprint is disturbed and the entire row has disappeared by 1971. Tall trees now cover it.",
+      "de": "Ein langes helles Dach quert 1956 den oberen Bildteil. 1961 ist der Umriss gestört. 1971 ist die Zeile verschwunden. Heute stehen dort hohe Bäume."
+    },
+    "context": {
+      "en": "A former brickworks stable is recorded elsewhere in the parish history. Neither that account nor the factory history identifies this particular roof.",
+      "de": "Die Pfarrgeschichte nennt einen ehemaligen Pferdestall der Ziegelei. Weder sie noch die Werksgeschichte ordnen dieses Dach eindeutig zu."
+    },
+    "confidence": "medium",
+    "source": "temporal",
+    "reading": null
+  },
+  {
+    "id": "gebauergasse",
+    "sheet": "25_4",
+    "lon": 16.396376,
+    "lat": 48.263054,
+    "span": 260,
+    "public": true,
+    "district": 21,
+    "status": "unmatched",
+    "kind": "settlement",
+    "first": 1938,
+    "last": 1971,
+    "after": 1976,
+    "articles": [
+      "Gebauergasse"
+    ],
+    "query": "Gebauergasse Floridsdorf",
+    "title": {
+      "en": "A block that became woodland",
+      "de": "Ein Häuserblock wird Wald"
+    },
+    "observation": {
+      "en": "Look just east of the diagonal street. A dense set of roof and yard edges in 1938 and 1956 breaks up by 1971. Few edges survive the next flight. Trees occupy the centre in both recent surveys.",
+      "de": "Östlich der schrägen Straße zerfällt ein dichtes Netz aus Dächern und Höfen bis 1971. Beim nächsten Flug sind wenige Kanten übrig. Heute stehen dort Bäume."
+    },
+    "context": {
+      "en": "The centre remains coded UN through 2003. The next inventory records forest. The checked street history leaves the former buildings unidentified.",
+      "de": "Die Mitte ist bis 2003 mit UN erfasst. Das nächste Inventar verzeichnet Wald. Die geprüfte Straßengeschichte nennt die früheren Bauten nicht."
+    },
+    "confidence": "medium",
+    "source": "temporal",
+    "reading": null
+  },
+  {
+    "id": "lindkogel",
+    "sheet": "45_3",
+    "lon": 16.354856,
+    "lat": 48.163424,
+    "span": 260,
+    "public": true,
+    "district": 10,
+    "status": "partial",
+    "kind": "settlement",
+    "first": 1956,
+    "last": 1961,
+    "after": 1971,
+    "articles": [
+      "Wienerberg",
+      "Lindkogelgasse"
+    ],
+    "query": "Wienerberg Kleingärten",
+    "title": {
+      "en": "Plots at the edge of the excavation",
+      "de": "Parzellen am Grubenrand"
+    },
+    "observation": {
+      "en": "A tight grid of garden-sized plots reaches the pale excavation edge. By 1971 almost all traces are lost under disturbed ground. A woodland path later crosses the area.",
+      "de": "Ein enges Raster kleiner Grundstücke reicht an den hellen Grubenrand. 1971 sind fast alle Spuren im umgeformten Boden verschwunden. Später quert ein Waldweg die Fläche."
+    },
+    "context": {
+      "en": "The history of Wienerberg describes the industrial landscape. The first park code among these editions occurs in 1997. The allotment name remains uncertain.",
+      "de": "Die Geschichte des Wienerbergs beschreibt die Industrielandschaft. Der erste Parkcode dieser Reihe stammt von 1997. Der Name der möglichen Kleingärten bleibt offen."
+    },
+    "confidence": "medium",
+    "source": "temporal",
+    "reading": null
+  },
+  {
+    "id": "wig-wege",
+    "sheet": "56_1",
+    "lon": 16.4043,
+    "lat": 48.144699,
+    "span": 260,
+    "public": true,
+    "district": 10,
+    "status": "partial",
+    "kind": "path",
+    "first": 1976,
+    "last": 1992,
+    "after": 2024,
+    "articles": [
+      "Kurpark_Oberlaa"
+    ],
+    "query": "WIG 1974",
+    "title": {
+      "en": "Three arms in the show gardens",
+      "de": "Drei Arme im Schaugarten"
+    },
+    "observation": {
+      "en": "Three white walks radiate from a bulb-shaped junction in 1976. A second curved circuit is added by 1986. Trees now conceal the junction. Shaded relief retains a curved edge.",
+      "de": "Drei helle Wege gehen 1976 von einem tropfenförmigen Knoten aus. Bis 1986 kommt eine zweite Schleife hinzu. Heute verdecken Bäume die Mitte. Im Relief bleibt eine Kurve."
+    },
+    "context": {
+      "en": "The route belongs to the show landscape. HERIS 73722 includes the path system. The ground model suggests that part of the shape persists beneath the canopy.",
+      "de": "Die Wege gehören zum Gartenschaugelände. HERIS 73722 umfasst das Wegenetz. Das Geländemodell deutet auf erhaltene Formen unter dem Laub hin."
+    },
+    "confidence": "medium",
+    "source": "temporal",
+    "reading": null
+  },
+  {
+    "id": "kretschmerweg",
+    "sheet": "25_2",
+    "lon": 16.377534,
+    "lat": 48.280509,
+    "span": 260,
+    "public": true,
+    "district": 21,
+    "status": "unmatched",
+    "kind": "water",
+    "first": 1938,
+    "last": 1961,
+    "after": 1976,
+    "articles": [
+      "Kretschmerweg"
+    ],
+    "query": "Kretschmerweg Wasser",
+    "title": {
+      "en": "The dark rectangle by Kretschmerweg",
+      "de": "Das dunkle Rechteck beim Kretschmerweg"
+    },
+    "observation": {
+      "en": "A long, dark rectangular patch with a light rim persists from 1938 through 1961. Paths cross the disturbed area by 1976. The modern woodland hides a shallow linear edge.",
+      "de": "Eine lange dunkle Fläche mit hellem Rand bleibt von 1938 bis 1961 sichtbar. 1976 queren Wege das Gelände. Unter dem Wald liegt eine flache Kante."
+    },
+    "context": {
+      "en": "The historic water inventory has a nearby feature. A pond or excavation is plausible but the identity of this specific rectangle remains open.",
+      "de": "Das historische Gewässerinventar hat einen Eintrag in der Nähe. Eine Grube oder ein Teich ist denkbar. Das Rechteck bleibt ungeklärt."
+    },
+    "confidence": "medium",
+    "source": "temporal",
+    "reading": null
+  },
+  {
+    "id": "donaupark-raster",
+    "sheet": "36_1",
+    "lon": 16.405502,
+    "lat": 48.238768,
+    "span": 260,
+    "public": true,
+    "district": 22,
+    "status": "partial",
+    "kind": "path",
+    "first": 1971,
+    "last": 1986,
+    "after": 1992,
+    "articles": [
+      "Donaupark",
+      "Am_Donaupark"
+    ],
+    "query": "WIG 1964",
+    "title": {
+      "en": "The formal beds in Donaupark",
+      "de": "Die geometrischen Beete im Donaupark"
+    },
+    "observation": {
+      "en": "A tight rectangular garden grid replaces smaller plots. The edges weaken in 1986 and larger planted compartments dominate by 1992. Straight walks still survive.",
+      "de": "Ein rechtwinkliges Gartenraster ersetzt kleinere Parzellen. 1986 verblassen die Ränder. 1992 dominieren größere Pflanzflächen. Gerade Wege bleiben erhalten."
+    },
+    "context": {
+      "en": "The municipal history dates the garden show to 1964. The wider park is listed under HERIS 67733. An exhibition plan could name the individual beds.",
+      "de": "Die Stadtgeschichte datiert die Gartenschau auf 1964. Der Park ist unter HERIS 67733 erfasst. Ein Ausstellungsplan könnte die Beete benennen."
+    },
+    "confidence": "medium",
+    "source": "temporal",
+    "reading": null
+  },
+  {
+    "id": "laaerbergbad",
+    "sheet": "45_4",
+    "lon": 16.3855,
+    "lat": 48.157479,
+    "span": 260,
+    "public": true,
+    "district": 10,
+    "status": "inconclusive",
+    "kind": "sport",
+    "first": 1971,
+    "last": 1992,
+    "after": 2024,
+    "articles": [
+      "Laaerbergbad"
+    ],
+    "query": "Laaerbergbad",
+    "title": {
+      "en": "White rows by the swimming pools",
+      "de": "Helle Reihen am Schwimmbad"
+    },
+    "observation": {
+      "en": "Parallel white lines repeat inside a curved path from 1971 to 1992. Much of the lawn is shaded in the recent images. The pools remain.",
+      "de": "Innerhalb eines gebogenen Weges wiederholen sich 1971 bis 1992 helle Reihen. Heute liegt viel Rasen im Schatten. Die Becken bestehen weiter."
+    },
+    "context": {
+      "en": "The municipal history dates opening to 1959. Seasonal equipment could explain the rows. A photograph taken outside bathing season cannot establish removal.",
+      "de": "Die Stadt nennt 1959 als Eröffnungsjahr. Saisonale Ausstattung könnte die Reihen erklären. Ein Bild außerhalb der Badesaison belegt keinen Abbau."
+    },
+    "confidence": "low",
+    "source": "temporal",
+    "reading": null
+  },
+  {
+    "id": "laaer-raster",
+    "sheet": "45_4",
+    "lon": 16.397332,
+    "lat": 48.160891,
+    "span": 260,
+    "public": true,
+    "district": 10,
+    "status": "unmatched",
+    "kind": "path",
+    "first": 1956,
+    "last": 1961,
+    "after": 1971,
+    "articles": [
+      "Laaer_Wald",
+      "Alte_Laaer_Straße"
+    ],
+    "query": "Laaer Wald Aufforstung",
+    "title": {
+      "en": "The rectangular nursery grid",
+      "de": "Das rechteckige Pflanzraster"
+    },
+    "observation": {
+      "en": "Short right-angle paths divide a new planting into blocks. A broader diagonal walk cuts across by 1971. The compact inner grid disappears into woodland.",
+      "de": "Kurze rechtwinklige Wege teilen die Pflanzung in Blöcke. 1971 schneidet eine breite Diagonale hindurch. Das kleine innere Raster geht im Wald verloren."
+    },
+    "context": {
+      "en": "The municipal account describes planting on the Laaer Berg. A nursery layout is plausible. The function of these particular compartments needs a forestry working plan.",
+      "de": "Die Stadt beschreibt die Aufforstung am Laaer Berg. Eine Baumschule ist denkbar. Zur Funktion der einzelnen Abteilungen fehlt ein Forsteinrichtungsplan."
+    },
+    "confidence": "medium",
+    "source": "temporal",
+    "reading": null
+  },
+  {
+    "id": "hofbauer",
+    "sheet": "46_4",
+    "lon": 16.449214,
+    "lat": 48.159053,
+    "span": 260,
+    "public": true,
+    "district": 11,
+    "status": "unmatched",
+    "kind": "ground",
+    "first": 1938,
+    "last": 1961,
+    "after": 1971,
+    "articles": [
+      "Klemens-Maria-Hofbauer-Kirche"
+    ],
+    "query": "Simmering Hofbauer Gärtnerei",
+    "title": {
+      "en": "A rectangle between long fields",
+      "de": "Ein Rechteck zwischen langen Feldern"
+    },
+    "observation": {
+      "en": "A sharply bounded, tree-lined plot interrupts long strips in 1938. Small pale shapes remain in 1956 and 1961. A cleared gap follows, then a curved path through trees.",
+      "de": "Ein scharf umgrenztes Grundstück mit Bäumen unterbricht 1938 die Feldstreifen. 1956 und 1961 bleiben kleine helle Formen. Nach der Räumung entsteht ein gebogener Weg zwischen Bäumen."
+    },
+    "context": {
+      "en": "UN changes to WS by 1991 and WL by 1997. The nearby church record gives no identification for this plot. A prewar market-garden plan may help.",
+      "de": "Bis 1991 wird UN zu WS, bis 1997 zu WL. Die nahe Kirche erklärt das Grundstück nicht. Ein alter Gärtnereiplan könnte helfen."
+    },
+    "confidence": "medium",
+    "source": "temporal",
+    "reading": null
+  },
+  {
+    "id": "kurzentrum",
+    "sheet": "56_1",
+    "lon": 16.406715,
+    "lat": 48.14182,
+    "span": 260,
+    "public": true,
+    "district": 10,
+    "status": "partial",
+    "kind": "path",
+    "first": 1976,
+    "last": 1992,
+    "after": 2024,
+    "articles": [
+      "Oberlaaer_Kurzentrum",
+      "Kurpark_Oberlaa"
+    ],
+    "query": "Oberlaa Kurzentrum",
+    "title": {
+      "en": "The spa forecourt",
+      "de": "Der Vorplatz des Kurzentrums"
+    },
+    "observation": {
+      "en": "A small branching forecourt with a circular centre appears west of the broad road. A different approach serves the modern complex. Trees now occupy part of the earlier junction.",
+      "de": "Westlich der breiten Straße erscheint ein verzweigter Vorplatz mit runder Mitte. Heute erschließt ein anderer Zugang die Anlage. Bäume stehen auf Teilen des alten Knotens."
+    },
+    "context": {
+      "en": "Spa operations began in April 1974. The park and spa history dates the setting, while the reason for changing this entrance remains open.",
+      "de": "Der Kurbetrieb begann im April 1974. Die Park- und Kurgeschichte datiert die Anlage. Der Grund für die Änderung des Zugangs bleibt offen."
+    },
+    "confidence": "medium",
+    "source": "temporal",
+    "reading": null
   }
 ]

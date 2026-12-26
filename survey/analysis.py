@@ -50,7 +50,7 @@ def read(s, y, reduce=1):
             cv.IMREAD_UNCHANGED
             if type(y) == str
             else (
-                {1: 1, 2: 17, 4: 33}[reduce]
+                {1: 1, 2: 17, 4: 33, 8: 65}[reduce]
                 if y >= 2014
                 else {1: 0, 2: 16, 4: 32}[reduce]
             )

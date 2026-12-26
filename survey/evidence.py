@@ -13,12 +13,18 @@ from .sources import WORK, YEARS, raw
 
 
 def crops(records, folder, pixels=512, years=YEARS):
+    _render([r for r in records if r.get("public")], folder, pixels, years)
+
+
+def private_crops(records):
+    _render(records, WORK / "note-images", 384, YEARS)
+
+
+def _render(records, folder, pixels, years):
     folder = Path(folder)
     folder.mkdir(exist_ok=True, parents=True)
     by_sheet = defaultdict(list)
     for r in records:
-        if not r.get("public"):
-            continue
         by_sheet[r["sheet"]].append(r)
     for s, items in by_sheet.items():
         for year in [*years, "dgm"]:

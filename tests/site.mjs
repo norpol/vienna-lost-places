@@ -120,6 +120,86 @@ try {
       await page.evaluate(() => document.documentElement.scrollWidth),
       width,
     );
+    await page.goto(base + "?place=bellevue&a=1976&b=1986&lang=en");
+    await page.waitForSelector(".detail .series");
+    assert.equal(await page.locator(".series span").count(), 10);
+    await page.click("#private");
+    const pwd = page.locator(".unlock input[type=password]");
+    await pwd.fill("0".repeat(64));
+    await page.click(".unlock .solid");
+    await page.waitForFunction(() =>
+      document.querySelector(".v-error")?.textContent?.includes("Could not"),
+    );
+    assert.equal(await pwd.inputValue(), "");
+    if (process.env.PRIVATE_TEST && !process.env.SITE && !process.env.LIVE) {
+      const was = page.url();
+      const requests = [];
+      await page.route("**/*", (route) => {
+        if (!route.request().url().startsWith(base)) {
+          requests.push("external");
+          return route.abort();
+        }
+        return route.continue();
+      });
+      await page
+        .locator(".unlock input[type=file]")
+        .setInputFiles("work/vienna-viewer-key.txt");
+      await page.waitForSelector(".vpair canvas");
+      assert.equal(await page.locator(".vthumbs button").count(), 11);
+      assert.match(await page.locator(".vstat").innerText(), /^65 \/ 4311/);
+      assert.ok(
+        await page
+          .locator(".vdetail")
+          .evaluate((e) => e.scrollWidth <= e.clientWidth),
+      );
+      if (process.env.CAPTURE)
+        await page.screenshot({ path: "work/private" + width + ".jpg" });
+      await page.locator(".vthumbs button").last().click();
+      assert.equal(
+        await page.locator(".vselect select").first().inputValue(),
+        "10",
+      );
+      assert.equal(
+        await page
+          .locator(".vselect select")
+          .first()
+          .locator("option")
+          .last()
+          .innerText(),
+        "Ground",
+      );
+      await page.locator(".vselect input").focus();
+      await page.keyboard.press("ArrowRight");
+      assert.equal(await page.locator(".vselect input").inputValue(), "51");
+      const select = page.locator(".vfilters select").first();
+      await page.click(".vpair");
+      assert.equal(
+        await page.locator(".vpair").getAttribute("aria-pressed"),
+        "true",
+      );
+      await select.selectOption("shortlist");
+      assert.ok((await page.locator(".vstat").innerText()).startsWith("128 /"));
+      await select.selectOption("model");
+      assert.match(await page.locator(".vstat").innerText(), /^4262 \/ 4311/);
+      await page.waitForSelector(".vdetail .series");
+      await select.selectOption("empty");
+      assert.match(await page.locator(".vstat").innerText(), /^1950 \/ 4311/);
+      await page.locator(".vindex input").fill("xyzzy-no-results");
+      await page.waitForFunction(() =>
+        document.querySelector(".vstat")?.textContent?.startsWith("0 /"),
+      );
+      await page.locator(".vindex input").fill("");
+      await page.waitForSelector(".vpair canvas");
+      assert.deepEqual(requests, []);
+      assert.equal(page.url(), was);
+      await page.click(".vtop .solid");
+      await page.locator(".vault").waitFor({ state: "detached" });
+      await page.click("#private");
+      assert.equal(await pwd.inputValue(), "");
+      assert.equal(await page.locator(".vdetail").count(), 0);
+    }
+    await page.keyboard.press("Escape");
+    await page.locator(".vault").waitFor({ state: "detached" });
     assert.deepEqual(errors, []);
     console.log(width, "passed");
     await page.close();

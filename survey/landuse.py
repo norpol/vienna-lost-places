@@ -64,6 +64,7 @@ if __name__ == "__main__":
                 [
                     (r, y)
                     for r in json.loads(Path("data/places.json").read_bytes())
+                    if r["source"] != "temporal"
                     for y in r.get("landuse_dates", PERIODS)
                 ],
             )

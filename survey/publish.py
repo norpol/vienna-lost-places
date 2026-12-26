@@ -17,6 +17,7 @@ from .analysis import OUTPUT
 from .archive import WIKI
 from .context import INVENTORY
 from .history import render_plans, source
+from .inventory import DATES
 from .landuse import fileinfo, timeline
 from .library import LIB
 from .review import join
@@ -77,8 +78,28 @@ def detection(r):
     }
 
 
+def temporal_records():
+    folder = WORK / "temporal"
+    records = json.loads((folder / "pool.json").read_bytes())
+    return {(r["sheet"], r["lon"], r["lat"]): r for r in records}
+
+
+def attach_change(r, records):
+    d = records[(r["sheet"], r["lon"], r["lat"])]
+    r["change"] = {k: d[k] for k in ("peak", "mode", "rank", "tree", "green", "votes")}
+    r["landuse_dates"] = DATES
+    r["landuse"] = []
+    for y in DATES:
+        url = json.loads((RECEIPTS / f"REALNUT{y}OGD.json.json").read_bytes())["url"]
+        r["landuse"].append(dict(year=y, source=url, features=d["use"][str(y)]))
+    r["plans"] = []
+
+
 def catalogue():
     cases = [check(r) for r in json.loads(CATALOG.read_bytes())]
+    records = (
+        temporal_records() if any(r["source"] == "temporal" for r in cases) else {}
+    )
     expected = set()
     maps = set()
     for r in cases:
@@ -98,8 +119,11 @@ def catalogue():
             )
         )
         r["model"] = detection(r)
-        r["landuse"] = timeline(r)
-        r["plans"] = render_plans(r, PUBLIC / "plans")
+        if r["source"] == "temporal":
+            attach_change(r, records)
+        else:
+            r["landuse"] = timeline(r)
+            r["plans"] = render_plans(r, PUBLIC / "plans")
         for year in r["plans"]:
             maps.add(PUBLIC / "plans" / f"{r['id']}-{year}.jpg")
             label = (
@@ -154,6 +178,7 @@ def catalogue():
             for key in ["title", "observation", "context"]:
                 props[key + "_" + l] = p[key][l]
         props["citations"] = " | ".join(k["url"] for k in p["sources"])
+        props["change"] = json.dumps(p["change"]) if "change" in p else None
         props["model"] = json.dumps(p["model"]) if p["model"] else None
         props["landuse"] = json.dumps(p["landuse"], ensure_ascii=False)
         props["nearby_60m"] = json.dumps(p["hits"])
@@ -233,7 +258,26 @@ def coverage():
     for f in sorted(RECEIPTS.glob("*.json")):
         if public_receipt(f.name):
             receipt.append(json.loads(f.read_bytes()))
-    for r in json.loads((PUBLIC / "catalogue.json").read_bytes()):
+    catalogue_rows = json.loads((PUBLIC / "catalogue.json").read_bytes())
+    extra = {}
+    if any(r["source"] == "temporal" for r in catalogue_rows):
+        folder = WORK / "temporal"
+        pool = json.loads((folder / "pool.json").read_bytes())
+        extra["temporal"] = dict(
+            validation=json.loads((folder / "metrics.json").read_bytes()),
+            separated=len(json.loads((folder / "ranked.json").read_bytes())),
+            review_pool=len(pool),
+            modes=Counter(r["mode"] for r in pool),
+            no_nearby_record=sum(not r["hits"] for r in pool),
+            districts=len(set(r["district"] for r in pool)),
+        )
+        for y in DATES:
+            receipt.append(
+                json.loads((RECEIPTS / f"REALNUT{y}OGD.json.json").read_bytes())
+            )
+    for r in catalogue_rows:
+        if r["source"] == "temporal":
+            continue
         for check in r["landuse"]:
             name, _, tag = fileinfo(r, check["year"])
             receipt.append(
@@ -251,6 +295,7 @@ def coverage():
     save(
         PUBLIC / "summary.json",
         dict(
+            **extra,
             sheets=len(index),
             complete=int((grid.state == "complete").sum()),
             archives=len(zips),

@@ -514,8 +514,14 @@ dialog p {
   font-weight: 700;
   box-shadow: 0 2px 8px #0006;
 }
+.pin.group {
+  background: #184e43;
+  border-color: #fffaf0;
+  color: #fffaf0;
+}
 .pin.active,
 .pin:hover {
+  color: #142b25;
   background: var(--accent);
   border-color: #fff;
   z-index: 900 !important;

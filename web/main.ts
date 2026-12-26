@@ -1,3 +1,4 @@
+import { archive, chart } from "./private";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
 import "./style.css";
@@ -23,6 +24,13 @@ type Place = {
   source: string;
   hits: Record<string, string>;
   plans: number[];
+  change?: {
+    peak: number;
+    tree: number;
+    green: number;
+    votes: number[];
+    mode: string;
+  };
   model: {
     kind: string;
     year: number;
@@ -99,6 +107,7 @@ const phrases: Record<string, string> = {
   building: t("Buildings", "Gebäude"),
   settlement: t("Settlements", "Siedlungen"),
   transport: t("Transport", "Verkehr"),
+  temporal: t("Time-series model", "Zeitreihenmodell"),
   detection: t("Image detection", "Bilderkennung"),
   control: t("Control site", "Kontrollfall"),
   context: t("Historical comparison", "Historischer Vergleich"),
@@ -254,22 +263,60 @@ for (const [select, defaultYear, label] of [
 }
 const marks = L.layerGroup().addTo(map);
 const no = (r: Place) => String(places.indexOf(r) + 1).padStart(2, "0");
+let visiblePins: Place[] = [];
+map.on("zoomend", () => markers(visiblePins));
 function markers(list: Place[]) {
+  visiblePins = list;
   marks.clearLayers();
-  for (const p of list) {
-    const active = p.id === selected?.id;
-    L.marker([p.lat, p.lon], {
-      alt: p.title[lang],
-      title: p.title[lang],
+  // Merge colliding pins in screen space, keeping the active case separate.
+  const gap = map.getZoom() < 13 ? 24 : 36;
+  const groups = list.map((p) => ({
+    entries: [p],
+    centre: map.project([p.lat, p.lon]),
+  }));
+  for (let i = 0; i < groups.length; i++) {
+    const a = groups[i];
+    if (a.entries[0] === selected) continue;
+    for (let j = i + 1; j < groups.length;) {
+      const b = groups[j];
+      if (b.entries[0] === selected || a.centre.distanceTo(b.centre) >= gap) {
+        j++;
+        continue;
+      }
+      a.centre = a.centre
+        .multiplyBy(a.entries.length)
+        .add(b.centre.multiplyBy(b.entries.length))
+        .divideBy(a.entries.length + b.entries.length);
+      a.entries.push(...b.entries);
+      groups.splice(j, 1);
+      j = i + 1;
+    }
+  }
+  for (const { entries, centre } of groups) {
+    const p = entries[0],
+      multi = entries.length > 1,
+      active = p === selected;
+    const label = multi
+      ? entries.length + t(" cases · zoom in", " Orte · vergrößern")
+      : p.title[lang];
+    L.marker(map.unproject(centre), {
+      alt: label,
+      title: label,
       zIndexOffset: active ? 500 : 0,
       icon: L.divIcon({
-        className: "pin " + (active ? "active" : ""),
+        className: "pin " + (active ? "active" : multi ? "group" : ""),
         iconSize: [32, 32],
-        html: no(p),
+        html: multi ? "+" + entries.length : no(p),
       }),
     })
-      .bindTooltip(p.title[lang], { direction: "top", offset: [0, -16] })
-      .on("click", () => openPlace(p))
+      .bindTooltip(label, { direction: "top", offset: [0, -16] })
+      .on("click", () => {
+        if (!multi) return openPlace(p);
+        map.fitBounds(
+          L.latLngBounds(entries.map((e) => [e.lat, e.lon] as L.LatLngTuple)),
+          { padding: [46, 60], maxZoom: 18 },
+        );
+      })
       .addTo(marks);
   }
 }
@@ -301,6 +348,7 @@ function list() {
     kind: t("Feature", "Typ"),
     district: t("District", "Bezirk"),
     confidence: t("Confidence", "Sicherheit"),
+    source: t("Method", "Methode"),
     first: t("First shown", "Erste Sichtung"),
   })) {
     const s = document.createElement("select");
@@ -360,7 +408,7 @@ function list() {
           (p) =>
             '<button class="row" data-id="' +
             p.id +
-            '"><div class="thumb"><img alt="" src="./evidence/' +
+            '"><div class="thumb"><img loading="lazy" alt="" src="./evidence/' +
             p.id +
             "-" +
             (p.id === "laaer-schleife" ? 1956 : p.last) +
@@ -488,6 +536,20 @@ function openPlace(p: Place, preserve = false) {
         " · " +
         Math.round(p.model.trees * 100) +
         "%"
+      : "") +
+    (p.change
+      ? "</p>" +
+        chart(p.change.votes, t).outerHTML +
+        '<p class="meta">' +
+        t("Strongest signal in ", "Stärkstes Signal ") +
+        p.change.peak +
+        " · " +
+        Math.round(100 * p.change.tree) +
+        "% " +
+        t(
+          "trees in a 39 m window. Bars show building texture. Dates above come from visual review.",
+          "Baumanteil im 39-m-Fenster. Balken zeigen Gebäudemuster. Die Zeitangaben oben stammen aus der Bildprüfung.",
+        )
       : "") +
     "</p><h3>" +
     t("What the records say", "Was die Quellen sagen") +
@@ -654,6 +716,13 @@ function info() {
         "Kein Treffer bedeutet, dass die geprüften Ebenen und Texte keine Identifikation erlaubten. Unveröffentlichte Akten können Hinweise enthalten. Die Positionen sind Näherungswerte.",
       ) +
       "</p><h3>" +
+      t("Reading the new signals", "Die neuen Signale lesen") +
+      "</h3><p>" +
+      t(
+        "A random forest compares building-like textures at two scales. Bars show model output for each flight from 1938 to 2025, including two recent seasons in orange. Optical change alone cannot identify a building. Unlock opens a separate encrypted archive of research notes and unverified signals.",
+        "Ein Random Forest vergleicht Gebäudemuster in zwei Maßstäben. Die Balken zeigen die Modellwerte für jeden Flug von 1938 bis 2025, die letzten beiden in Orange. Eine optische Veränderung allein bestimmt keinen Bau. Öffnen führt zum verschlüsselten Archiv mit Notizen und ungeprüften Signalen.",
+      ) +
+      "</p><h3>" +
       t("District note · Simmering", "Bezirkshinweis · Simmering") +
       "</h3><p>" +
       t(
@@ -784,6 +853,8 @@ options.insertAdjacentHTML(
     ) +
     "</small>",
 );
+archive(t, bounds["2025"]);
+$("info").setAttribute("aria-label", $("info").textContent!);
 const target = places.find((p) => p.id === params.get("place"));
 if (target) openPlace(target, params.has("a") || params.has("b"));
 else {
