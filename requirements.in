@@ -1,0 +1,10 @@
+numpy
+opencv-python-headless
+rasterio
+geopandas
+scikit-image
+pillow
+requests
+beautifulsoup4
+pytest
+ruff

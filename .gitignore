@@ -1,0 +1,9 @@
+.venv/
+node_modules/
+work/
+*.pyc
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+docs/
+*.log
