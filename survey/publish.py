@@ -14,6 +14,7 @@ from rasterio.warp import transform_bounds
 from .analysis import OUTPUT
 from .archive import WIKI
 from .context import INVENTORY
+from .history import render_plans, source
 from .library import LIB
 from .review import join
 from .sources import RECEIPTS, WORK, YEARS, boundaries, save, sheets
@@ -43,6 +44,7 @@ def check(r):
 def catalogue():
     cases = [check(r) for r in json.loads(CATALOG.read_bytes())]
     expected = set()
+    maps = set()
     for r in cases:
         for y in [*YEARS, "dgm"]:
             f = PUBLIC / "evidence" / f"{r['id']}-{y}.jpg"
@@ -59,13 +61,21 @@ def catalogue():
                 label="Wienbibliothek · " + r["query"], url=LIB + quote_plus(r["query"])
             )
         )
+        r["plans"] = render_plans(r, PUBLIC / "plans")
+        for year in r["plans"]:
+            maps.add(PUBLIC / "plans" / f"{r['id']}-{year}.jpg")
+            label = (
+                "Kriegsschäden um 1946" if year == 1946 else f"Generalstadtplan {year}"
+            )
+            r["sources"].append(dict(label=label, url=source(r, year)))
         if r["reading"]:
             name, path = r["reading"]
             r["sources"].append(
                 dict(label=name, url="https://www.digital.wienbibliothek.at" + path)
             )
     if (
-        len(expected) != len(cases) * 11
+        set((PUBLIC / "plans").iterdir()) != maps
+        or len(expected) != len(cases) * 11
         or set((PUBLIC / "evidence").iterdir()) != expected
     ):
         raise ValueError("unexpected image or duplicate id")
@@ -174,6 +184,14 @@ def coverage():
     for f in sorted(RECEIPTS.glob("*.json")):
         if public_receipt(f.name):
             receipt.append(json.loads(f.read_bytes()))
+    for r in json.loads((PUBLIC / "catalogue.json").read_bytes()):
+        for year in r["plans"]:
+            meta = json.loads(
+                (RECEIPTS / f"plan-{r['id']}-{year}.png.json").read_bytes()
+            )
+            if meta["url"] != source(r, year):
+                raise ValueError("Stale plan " + r["id"])
+            receipt.append(meta)
     save(PUBLIC / "sources.json", receipt)
     print(len(index), grid.state.value_counts().to_dict(), len(receipt))
     bounds = {}

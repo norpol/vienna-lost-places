@@ -294,11 +294,13 @@ dialog p {
   overflow-wrap: anywhere;
 }
 .pair,
+.plans,
 .gallery {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 4px;
 }
+.plans,
 .gallery {
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }

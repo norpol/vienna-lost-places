@@ -22,8 +22,8 @@
       "de": "Knapp unter der Bildmitte umschließt 1956 ein heller Streifen drei Seiten einer dunklen Fläche und trifft auf eine Gerade. Der Bogen ist 1961 noch zu sehen. 1971 rahmen zwei andere Wege die Stelle ein. 2025 bedecken Baumkronen den Großteil der Fläche."
     },
     "context": {
-      "en": "The city records planting 270,000 trees here and in the surrounding forest between 1956 and 1970. The checked records do not name this particular loop. A nursery track or a plot boundary could explain it. A forestry working plan from the 1950s would help distinguish the two.",
-      "de": "Die Stadt nennt für die Aufforstung des Laaer Waldes zwischen 1956 und 1970 rund 270.000 Bäume. Die geprüften Quellen benennen diese Schleife nicht. Denkbar sind ein Arbeitsweg der Forstverwaltung oder eine Parzellengrenze. Ein zeitgenössischer Aufforstungsplan könnte die Frage klären."
+      "en": "The three earlier plans show parcel lines meeting the edge of woodland. None resolves the later bend. The city records planting 270,000 trees here and in the surrounding forest between 1956 and 1970. The checked records do not name this particular loop. A nursery track or a plot boundary could explain it. A forestry working plan from the 1950s would help distinguish the two.",
+      "de": "Die drei älteren Pläne zeigen Parzellengrenzen am Waldrand. Keiner erklärt die spätere Schleife. Die Stadt nennt für die Aufforstung des Laaer Waldes zwischen 1956 und 1970 rund 270.000 Bäume. Die geprüften Quellen benennen diese Schleife nicht. Denkbar sind ein Arbeitsweg der Forstverwaltung oder eine Parzellengrenze. Ein zeitgenössischer Aufforstungsplan könnte die Frage klären."
     },
     "query": "Laaer Berg Aufforstung",
     "articles": [
@@ -59,8 +59,8 @@
       "de": "Oben, gleich östlich der breiten Straße, füllen 1938, 1956 und 1961 parallele, schmale Dächer ein dreieckiges Grundstück. Ein helles Rechteck misst 1956 etwa 46 × 7 m. 1971 fehlen die Reihen. Das Gelände liegt zunächst offen und ist 1992 weitgehend bewaldet."
     },
     "context": {
-      "en": "The municipal history places brickmaking on this slope and dates closure of the brickworks to the 1960s. The timing fits. The function of each row remains open. A works plan or building inventory could distinguish drying sheds from other structures. No surviving structure is evident in the relief.",
-      "de": "Die Stadtgeschichte belegt die Ziegelproduktion an diesem Hang und datiert die Schließung der Fabrik in die 1960er-Jahre. Das passt zum Bildwechsel. Die Nutzung der einzelnen Reihen ist offen. Ein Werksplan oder Bauinventar könnte Trockenschuppen von anderen Bauten unterscheiden. Im Gelände ist kein erhaltenes Bauwerk erkennbar."
+      "en": "The 1904 and 1912 plans already show industrial buildings in parallel rows on both sides of the road. Their layout differs from the later photographs. The municipal history places brickmaking on this slope and dates closure of the brickworks to the 1960s. The timing fits. The function of each row remains open. A works plan or building inventory could distinguish drying sheds from other structures. No surviving structure is evident in the relief.",
+      "de": "Die Pläne von 1904 und 1912 zeigen beiderseits der Straße bereits parallele Reihen von Industriebauten. Ihre Anordnung weicht von den späteren Bildern ab. Die Stadtgeschichte belegt die Ziegelproduktion an diesem Hang und datiert die Schließung der Fabrik in die 1960er-Jahre. Das passt zum Bildwechsel. Die Nutzung der einzelnen Reihen ist offen. Ein Werksplan oder Bauinventar könnte Trockenschuppen von anderen Bauten unterscheiden. Im Gelände ist kein erhaltenes Bauwerk erkennbar."
     },
     "query": "Wienerberger Ziegelfabrik",
     "articles": [
@@ -80,25 +80,26 @@
     "public": true,
     "district": 22,
     "kind": "water",
-    "status": "inconclusive",
-    "confidence": "low",
+    "status": "partial",
+    "confidence": "medium",
     "first": 1938,
     "last": 1938,
     "after": 1956,
     "title": {
-      "en": "A bright strip on the old riverbank",
-      "de": "Ein heller Streifen am alten Donauufer"
+      "en": "The old municipal river bath",
+      "de": "Das alte städtische Freibad"
     },
     "observation": {
       "en": "A light rectangle roughly 49 m long runs parallel to the shore in the 1938 frame. In 1956 its outline is gone. Compare the narrow dark inlet in 1938 with the inlet in 1986. The resemblance is striking.",
       "de": "1938 liegt ein rund 49 m langes helles Rechteck parallel zum Ufer. 1956 fehlt sein Umriss. Auffällig ist die Ähnlichkeit der schmalen dunklen Bucht von 1938 mit jener von 1986."
     },
     "context": {
-      "en": "The island and relief channel were built between 1972 and 1988. The shoreline moved, so the two inlets cannot simply be equated. The strip might be a landing surface, a temporary object or an exposure effect. No structure is confirmed.",
-      "de": "Donauinsel und Entlastungsgerinne entstanden zwischen 1972 und 1988. Das Ufer verlagerte sich. Die beiden Buchten lassen sich daher nicht gleichsetzen. Der Streifen könnte ein Anlegeplatz, ein vorübergehendes Objekt oder ein Belichtungseffekt sein. Ein Bauwerk ist nicht belegt."
+      "en": "The 1904 and 1912 city plans mark a municipal open-air bath here, dated 1876, with separate women’s and men’s sections. The two long buildings follow the same direction as the strip. Either could have been replaced before 1938. This does not identify a particular roof or prove the bath was still operating. Construction of the relief channel in 1972–88 reshaped the bank.",
+      "de": "Die Stadtpläne von 1904 und 1912 zeigen hier ein städtisches Freibad seit 1876 mit getrenntem Frauen- und Männerbad. Zwei lange Bauten verlaufen parallel zum Streifen. Sie könnten bis 1938 ersetzt worden sein. Weder ein bestimmtes Dach noch ein fortgesetzter Badebetrieb ist damit belegt. Der Bau des Entlastungsgerinnes 1972–1988 veränderte das Ufer."
     },
-    "query": "Donauinsel Reichsbrücke",
+    "query": "Freibad Reichsbrücke",
     "articles": [
+      "Freibäder",
       "Donauinsel",
       "Donauregulierung",
       "Reichsbrücke"
@@ -132,8 +133,8 @@
       "de": "Am Ostufer fällt 1938 eine helle Fläche mit einer gebogenen Zufahrt auf. 1961 ist die Böschung noch offen, 1971 wirkt sie dunkler. Die Geländeschummerung zeigt einen steilen Rand im heutigen Wald."
     },
     "context": {
-      "en": "Vienna documents several flooded brickworks pits and later reforestation in Laaer Wald. This explains the hollow. The precise function of the levelled strip remains unclear. Changes in water level can also alter the visible shore.",
-      "de": "Die Stadt beschreibt mehrere geflutete Ziegelgruben und die spätere Aufforstung des Laaer Waldes. Das erklärt die Mulde. Die Funktion des ebenen Streifens bleibt offen. Auch der Wasserstand verändert den sichtbaren Uferrand."
+      "en": "The mapped pit expands between the 1904 and 1912 editions. Compare the long boundary beside the brickworks on both plans. Vienna documents several flooded brickworks pits and later reforestation in Laaer Wald. This explains the hollow. The precise function of the levelled strip remains unclear. Changes in water level can also alter the visible shore.",
+      "de": "Die kartierte Grube vergrößert sich zwischen den Planausgaben von 1904 und 1912. Die lange Grenze neben dem Ziegelwerk zeigt den Unterschied. Die Stadt beschreibt mehrere geflutete Ziegelgruben und die spätere Aufforstung des Laaer Waldes. Das erklärt die Mulde. Die Funktion des ebenen Streifens bleibt offen. Auch der Wasserstand verändert den sichtbaren Uferrand."
     },
     "query": "Laaer Wald",
     "articles": [
@@ -279,8 +280,8 @@
       "de": "Zwischen 1956 und 1961 treten Baumreihen an die Stelle des offenen Bodens. 1986 zieht sich eine helle Diagonale durch den dunklen Bestand. 1992 sind Abschnitte sichtbar. In beiden neueren Aufnahmen verdecken Baumkronen die Linie."
     },
     "context": {
-      "en": "The literature describes reforestation on Laaer Berg. The checked records do not identify this short line. A footpath or a gap in planting would fit the images. The terrain model gives little support for a substantial embankment.",
-      "de": "Die Literatur beschreibt die Aufforstung am Laaer Berg. Die geprüften Quellen benennen diese kurze Linie nicht. Ein Fußweg oder eine Lücke in der Pflanzung wären plausibel. Das Geländemodell liefert wenig Anhalt für einen größeren Damm."
+      "en": "The 1912 plan labels a proposed public garden nearby. The drawing predates the plantation by decades and does not establish that the project was built. The literature describes reforestation on Laaer Berg. The checked records do not identify this short line. A footpath or a gap in planting would fit the images. The terrain model gives little support for a substantial embankment.",
+      "de": "Im Plan von 1912 ist in der Nähe eine öffentliche Gartenanlage als Projekt eingetragen. Der Plan entstand Jahrzehnte vor der Aufforstung und belegt keine Ausführung. Die Literatur beschreibt die Aufforstung am Laaer Berg. Die geprüften Quellen benennen diese kurze Linie nicht. Ein Fußweg oder eine Lücke in der Pflanzung wären plausibel. Das Geländemodell liefert wenig Anhalt für einen größeren Damm."
     },
     "query": "Laaer Berg Aufforstung",
     "articles": [
@@ -314,8 +315,8 @@
       "de": "1971 und 1976 ist am gebogenen Rand eines Sportplatzes ein heller rechteckiger Abschnitt zu sehen. 1981 wirkt er kleiner. Heute hat das Spielfeld hier rechtwinklige Ecken."
     },
     "context": {
-      "en": "A roof, paved strip or seating could produce this tone. The record of sport in the Prater supplies context but does not identify this object. The field itself is still in use.",
-      "de": "Ein Dach, eine befestigte Fläche oder Sitzreihen könnten den hellen Ton erklären. Die Pratergeschichte liefert den Kontext, lässt dieses Objekt aber offen. Das Spielfeld wird weiterhin genutzt."
+      "en": "All three earlier maps show a rounded sports ground beside the curve. A roof, paved strip or seating could produce this tone. The record of sport in the Prater supplies context but does not identify this object. The field itself is still in use.",
+      "de": "Alle drei älteren Pläne zeigen einen abgerundeten Sportplatz an der Kurve. Ein Dach, eine befestigte Fläche oder Sitzreihen könnten den hellen Ton erklären. Die Pratergeschichte liefert den Kontext, lässt dieses Objekt aber offen. Das Spielfeld wird weiterhin genutzt."
     },
     "query": "Prater Sportplatz",
     "articles": [

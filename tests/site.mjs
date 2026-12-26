@@ -64,6 +64,12 @@ try {
     await page.locator("#swipe").focus();
     await page.keyboard.press("ArrowRight");
     assert.equal(await page.locator("#swipe").inputValue(), "51");
+    const knob = await page.locator("#divider div").boundingBox();
+    await page.mouse.move(knob.x + 24, knob.y + 24);
+    await page.mouse.down();
+    await page.mouse.move(knob.x + 85, knob.y + 24, { steps: 5 });
+    await page.mouse.up();
+    assert.ok(Number(await page.locator("#swipe").inputValue()) > 54);
     await page.selectOption("#left", "1976");
     await page.click("#layers");
     await page.locator("#layerpanel input").last().check();
@@ -75,6 +81,13 @@ try {
     await page.locator(".row").first().click();
     await page.waitForSelector(".gallery");
     assert.equal(await page.locator(".gallery .photo").count(), 11);
+    await page.locator(".plans button").first().click();
+    assert.match(
+      await page.locator("dialog img").getAttribute("src"),
+      /plans\//,
+    );
+    await page.locator("dialog img").evaluate((e) => e.decode());
+    await page.keyboard.press("Escape");
     await page.locator(".gallery button").first().click();
     await page.click("#next");
     await page.keyboard.press("Escape");

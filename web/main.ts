@@ -22,6 +22,7 @@ type Place = {
   after: number | null;
   source: string;
   hits: Record<string, string>;
+  plans: number[];
   sources: { label: string; url: string }[];
 };
 const $ = <T extends HTMLElement = HTMLElement>(id: string) =>
@@ -383,7 +384,8 @@ function photograph(p: Place, y: string | number) {
   return (
     '<button class="photo" data-year="' +
     y +
-    '"><img src="./evidence/' +
+    '"><img src="./' +
+    (p.plans.includes(+y) ? "plans/" : "evidence/") +
     p.id +
     "-" +
     y +
@@ -416,6 +418,7 @@ function openPlace(p: Place, preserve = false) {
   draw();
   markers(places);
   const yrs = [...fixed, "dgm"];
+  const allPhotos = [...yrs, ...p.plans];
   const example = p.last === 2025 ? 1956 : p.last;
   const reg = alignment[p.sheet]?.[example];
   const change = p.after
@@ -459,6 +462,17 @@ function openPlace(p: Place, preserve = false) {
     t("What the records say", "Was die Quellen sagen") +
     "</h3><p>" +
     p.context[lang] +
+    (p.plans.length
+      ? '</p><div class="plans">' +
+        p.plans.map((y) => photograph(p, y)).join("") +
+        '</div><p class="meta">' +
+        t(
+          "City plans and wartime damage map where available. Width ",
+          "Stadtpläne und Kriegsschädenkarte je nach Verfügbarkeit. Breite ",
+        ) +
+        Math.max(500, 2 * Math.floor(p.span / 2)) +
+        " m"
+      : "") +
     "</p><h3>" +
     t("Survey sequence", "Bildfolge") +
     '</h3><p class="meta">' +
@@ -535,27 +549,34 @@ function openPlace(p: Place, preserve = false) {
   };
   $("method").onclick = info;
   function zoom(i: number) {
-    const y = yrs[i];
+    const y = allPhotos[i];
+    const plan = p.plans.includes(+y);
     show(
       "<h3>" +
         p.title[lang] +
         " · " +
-        String(y).toUpperCase() +
-        '</h3><img class="large" src="./evidence/' +
+        (plan
+          ? +y === 1946
+            ? t("War damage c. 1946", "Kriegsschäden um 1946")
+            : t("City plan ", "Stadtplan ") + y
+          : String(y).toUpperCase()) +
+        '</h3><img class="large" src="./' +
+        (plan ? "plans/" : "evidence/") +
         p.id +
         "-" +
         y +
         '.jpg" alt="' +
         p.title[lang] +
         '"><div class="back"><button id="prev">‹</button><span>' +
-        p.span +
+        (plan ? Math.max(500, 2 * Math.floor(p.span / 2)) : p.span) +
         ' m · © Stadt Wien</span><button id="next">›</button></div>',
     );
-    $("next").onclick = () => zoom((i + 1) % yrs.length);
-    $("prev").onclick = () => zoom((i + yrs.length - 1) % yrs.length);
+    $("next").onclick = () => zoom((i + 1) % allPhotos.length);
+    $("prev").onclick = () =>
+      zoom((i + allPhotos.length - 1) % allPhotos.length);
   }
   for (const el of drawer.querySelectorAll<HTMLButtonElement>(".photo"))
-    el.onclick = () => zoom(yrs.map(String).indexOf(el.dataset.year!));
+    el.onclick = () => zoom(allPhotos.map(String).indexOf(el.dataset.year!));
 }
 function info() {
   show(
@@ -586,8 +607,8 @@ function info() {
       t("District note · Simmering", "Bezirkshinweis · Simmering") +
       "</h3><p>" +
       t(
-        "Parallel roofs are visible in 1956 and 1961. By 1971 the rows have disappeared. Trees cover much of the site in recent images. Records of wartime facilities in the area do not establish the identity of these later buildings. We withhold the precise location.",
-        "1956 und 1961 sind parallele Dächer erkennbar. 1971 fehlen die Reihen. Heute bedecken Bäume einen großen Teil der Fläche. Quellen zu Einrichtungen der Kriegszeit in der Umgebung erlauben keine Zuordnung der späteren Gebäude. Die genaue Lage bleibt unveröffentlicht.",
+        "Parallel roofs are visible in 1956 and 1961. By 1971 the rows have disappeared. Trees cover much of the site in recent images. City plans and municipal history identify a former depot, later used for refugee accommodation and largely demolished in the 1960s. Individual buildings remain unattributed. We withhold the precise location.",
+        "1956 und 1961 sind parallele Dächer erkennbar. 1971 fehlen die Reihen. Heute bedecken Bäume einen großen Teil der Fläche. Stadtpläne und Stadtgeschichte belegen ein ehemaliges Depot, das später als Flüchtlingslager diente und in den 1960er-Jahren großteils abgetragen wurde. Die einzelnen Gebäude bleiben ungeklärt. Die genaue Lage bleibt unveröffentlicht.",
       ) +
       '</p><div class="downloads">' +
       [
@@ -627,6 +648,9 @@ $("layers").onclick = () => (options.hidden = !options.hidden);
 for (const [layer, label] of [
   ["GRM2023OGD", t("Vegetation 2023", "Grünraum 2023")],
   ["GELAENDMODELLOGD", t("Terrain", "Gelände")],
+  ["GENLPLAN1904OGD", t("City plan 1904", "Stadtplan 1904")],
+  ["GENLPLAN1912OGD", t("City plan 1912", "Stadtplan 1912")],
+  ["BOMBENSCHADENOGD", t("War damage c. 1946", "Kriegsschäden um 1946")],
   ["coverage", t("Coverage", "Abdeckung")],
 ]) {
   const el = document.createElement("label");

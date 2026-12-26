@@ -105,3 +105,34 @@ def test_receipt_release_is_allowlisted():
     assert public_receipt("FMZKGEBOGD-44_2-0-1250.json.json")
     assert not public_receipt("private-map.png.json")
     assert not public_receipt("archive-search.html.json")
+
+
+def test_plans():
+    from survey.history import source
+
+    records = json.loads((PUBLIC / "catalogue.json").read_bytes())
+    expected = set()
+    for r in records:
+        for y in r["plans"]:
+            f = PUBLIC / "plans" / f"{r['id']}-{y}.jpg"
+            expected.add(f)
+            with Image.open(f) as im:
+                assert im.size == (768, 768)
+                assert not im.getexif()
+                im.verify()
+            assert source(r, y) in {s["url"] for s in r["sources"]}
+    assert expected == set((PUBLIC / "plans").iterdir())
+    receipts = json.loads((PUBLIC / "sources.json").read_bytes())
+    assert {v["url"] for v in receipts if "width=768&height=768" in v["url"]} == {
+        source(r, y) for r in records for y in r["plans"]
+    }
+
+
+def test_screening():
+    from survey.screen import prioritize
+
+    r = dict(kind="rectangle", length=20, years=[1956], trees=0.74)
+    assert prioritize(r)
+    assert not prioritize(dict(r, trees=0.55))
+    assert prioritize(dict(r, trees=0.55, years=[1956, 1961]))
+    assert not prioritize(dict(r, kind="axis"))

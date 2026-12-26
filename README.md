@@ -13,11 +13,11 @@ Vergleiche Wiener Luftbilder von 1938 bis 2025. Der Regler trennt die beiden Bil
 | [Laaer Wald loop](https://norpol.github.io/vienna-lost-places/?place=laaer-schleife&a=1956&b=2025) | A line bends around a plot in 1956 and 1961. A different layout appears in 1971. | The [municipal history](https://www.geschichtewiki.wien.gv.at/Laaer_Wald) records planting 270,000 trees in 1956–70. The loop itself remains unidentified. A forestry working plan could distinguish a nursery track from a plot boundary. |
 | [Wienerberg roofs](https://norpol.github.io/vienna-lost-places/?place=wienerberg&a=1956&b=2025) | Parallel roofs in 1938, 1956 and 1961 give way to open ground by 1971 and trees by 1992. | The [brickworks](https://www.geschichtewiki.wien.gv.at/Wienerberger_Ziegelfabrik) closed in the 1960s. A works inventory could establish the individual buildings' uses. |
 | [Diagonal in the plantation](https://norpol.github.io/vienna-lost-places/?place=waldpfad&a=1986&b=2025) | A narrow line visible in 1986 and partly in 1992 lies under today's canopy. | No specific identification in the checked material. A gap in planting would look much like a footpath. |
-| [Danube bank](https://norpol.github.io/vienna-lost-places/?place=donauufer&a=1938&b=1956) | A bright strip in 1938 disappears by 1956. | A single sighting. Temporary use or a photographic artefact remains plausible. |
+| [Danube bank](https://norpol.github.io/vienna-lost-places/?place=donauufer&a=1938&b=1956) | A bright strip in 1938 disappears by 1956. | The [1912 plan](web/public/plans/donauufer-1912.jpg) marks a municipal bath at the spot. Its two wings share this alignment. The specific object in 1938 remains uncertain. |
 | [Donauparkhalle](https://norpol.github.io/vienna-lost-places/?place=donauparkhalle&a=1986&b=1992) | The hall is missing in 1992. | A [recorded demolition](https://www.geschichtewiki.wien.gv.at/Donauparkhalle) after the 1990/91 season independently checks the date interval. |
 | [Hauptallee](https://norpol.github.io/vienna-lost-places/?place=hauptallee&a=2024&b=2025) | The avenue appears to disappear in the leafy view. | Seasonal foliage can hide a road that still exists. |
 
-**Simmering, district-level note.** Rows of buildings seen in 1956 and 1961 disappear by 1971. Trees later cover much of the site. Wartime facilities are documented in the area. A connection to these postwar images remains unproven. The precise location, photographs and research notes stay out of public releases.
+**Simmering, district-level note.** Rows of buildings seen in 1956 and 1961 disappear by 1971. Trees later cover much of the site. The 1904, 1912 and circa 1946 plans identify a depot here. The city describes postwar use as refugee accommodation and demolition in the 1960s. Assignment of a particular building remains open. Precise location, images and notes stay out of public releases.
 
 No observed shape establishes a buried structure, archaeological discovery, monetary value or a right of access. The historical value of the open cases is the question they pose for an archive. Map pins identify comparison areas and may be several metres off.
 
@@ -33,7 +33,7 @@ The survey uses 98 MA 41 sheets intersecting all 23 districts. The search mask e
 | 2024 and 2025 colour orthophotos | 15 cm |
 | DGM ground elevation, DOM surface elevation | 1 m and 50 cm |
 
-The map also offers the intervening 2014–23 colour years for visual comparison. The city's live WMTS layer `lb` is a moving reference. The 2025 evidence panels come from dated `op_2025` downloads. The 512 px panels preserve the same ground extent within each case. The map uses the original municipal tiling. Large-scale interpretation requires the original data. Pixel spacing alone says little about positional accuracy.
+The map overlays include the Generalstadtplan of 1904 and 1912 and the war damage map of circa 1946. Blank areas in these maps are inconclusive. The editions can reproduce older surveys or proposed street grids. Saved map panels cover at least 500 m and retain the same centre as the corresponding aerial view. The map also offers the intervening 2014–23 colour years for visual comparison. The city's live WMTS layer `lb` is a moving reference. The 2025 evidence panels come from dated `op_2025` downloads. The 512 px panels preserve the same ground extent within each case. The map uses the original municipal tiling. Large-scale interpretation requires the original data. Pixel spacing alone says little about positional accuracy.
 
 * Download [CSV](https://norpol.github.io/vienna-lost-places/places.csv), [GeoJSON](https://norpol.github.io/vienna-lost-places/places.geojson), [GeoPackage](https://norpol.github.io/vienna-lost-places/places.gpkg) or [bilingual JSON](https://norpol.github.io/vienna-lost-places/catalogue.json). Coordinates are WGS 84. Each row has an observation, interpretation, source links, a search term and nearby municipal IDs.
 * Inspect [sheet coverage](https://norpol.github.io/vienna-lost-places/coverage.geojson), [registration diagnostics](https://norpol.github.io/vienna-lost-places/alignment.json) and [input URLs, retrieval times, sizes and SHA-256 digests](https://norpol.github.io/vienna-lost-places/sources.json). These are snapshots. Mutable city endpoints can change.
@@ -79,19 +79,20 @@ python -m pip install -r requirements.txt
 python -m pytest -q
 python -m survey.context
 python -m survey.overview
+python -m survey.history
 python -m survey.sources 5
 python -m survey.analysis --fetch --sheet 45_3
 python -m survey.analysis
 python -m survey.review
 ```
 
-For all sheets use `python -m survey.analysis --fetch` and repeat `python -m survey.review`. Add `--evict` to the fetch command to discard downloaded archives after scoring each completed sheet. Keep or retrieve the source sheets for new evidence crops. Open `work/review.gpkg` locally in QGIS. Consult named histories with `python -m survey.archive Laaer_Wald Wienerberger_Ziegelfabrik` and repeat the catalogue searches with `python -m survey.library`.
+For all sheets use `python -m survey.analysis --fetch` and repeat `python -m survey.review`. Add `--evict` to the fetch command to discard downloaded archives after scoring each completed sheet. Keep or retrieve the source sheets for new evidence crops. Open `work/review.gpkg` locally in QGIS. While archives are cached, `python -m survey.screen` produces private contact sheets for repeat patterns and long, tree-covered rectangles. Consult named histories with `python -m survey.archive Laaer_Wald Wienerberger_Ziegelfabrik` and repeat the catalogue searches with `python -m survey.library`.
 
-Edit only reviewed, non-sensitive entries in `data/places.json`. Regenerate changed crops by moving stale images out of `web/public/evidence` before running `python -m survey.evidence`. Then run `python -m survey.publish`, the tests and the web build. Publishing uses the local analysis state, so a subset run produces a subset coverage report.
+Edit only reviewed, non-sensitive entries in `data/places.json`. Regenerate changed crops by moving stale images out of `web/public/evidence` before running `python -m survey.evidence`. Then run `python -m survey.history` and `python -m survey.publish`, the tests and the web build. Publishing uses the local analysis state, so a subset run produces a subset coverage report.
 
 ## Sources and rights
 
-[Stadt Wien – data.wien.gv.at](https://www.wien.gv.at/ma41datenviewer/public/), MA 41 aerial photographs, terrain and surface models, municipal map, district, vegetation and cultural data. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Images are cropped and rescaled. Terrain shading and analytical overlays are derived products. [City WMTS capabilities](https://mapsneu.wien.gv.at/wmtsneu/1.0.0/WMTSCapabilities.xml) · [City map services](https://data.wien.gv.at/daten/geo?service=WMS&request=GetCapabilities&version=1.3.0).
+[Stadt Wien – data.wien.gv.at](https://www.wien.gv.at/ma41datenviewer/public/), MA 41 aerial photographs, terrain and surface models, municipal map, district, vegetation and cultural data. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Images are cropped and rescaled. Terrain shading and analytical overlays are derived products. [City WMTS capabilities](https://mapsneu.wien.gv.at/wmtsneu/1.0.0/WMTSCapabilities.xml) · [City map services](https://data.wien.gv.at/daten/wms?service=WMS&request=GetCapabilities&version=1.1.1).
 
 Historical checks include [Wien Kulturgut](https://www.wien.gv.at/kulturportal/public/), [Wien Geschichte Wiki](https://www.geschichtewiki.wien.gv.at/) and the [Bundesdenkmalamt Denkmalliste](https://www.bda.gv.at/service/unterschutzstellung/denkmalverzeichnis/denkmalliste-gemaess-3-dmsg.html). Linked publications retain their own rights.
 
