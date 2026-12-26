@@ -23,6 +23,13 @@ type Place = {
   source: string;
   hits: Record<string, string>;
   plans: number[];
+  model: {
+    kind: string;
+    year: number;
+    trees: number;
+    length: number;
+    width: number;
+  } | null;
   landuse: {
     year: number;
     source: string;
@@ -463,6 +470,24 @@ function openPlace(p: Place, preserve = false) {
     photograph(p, 2025) +
     "</div><p>" +
     p.observation[lang] +
+    (p.model
+      ? '</p><p class="meta">' +
+        t("Flagged in ", "Erkannt im Jahr ") +
+        p.model.year +
+        " · " +
+        (p.model.kind === "axis"
+          ? t("line", "Linie")
+          : t("rectangle", "Rechteck")) +
+        " " +
+        p.model.length +
+        " m" +
+        (p.model.kind === "axis" ? "" : " × " + p.model.width + " m") +
+        "<br>" +
+        t("Tree cover nearby in 2023", "Baumkronen im Umfeld 2023") +
+        " · " +
+        Math.round(p.model.trees * 100) +
+        "%"
+      : "") +
     "</p><h3>" +
     t("What the records say", "Was die Quellen sagen") +
     "</h3><p>" +

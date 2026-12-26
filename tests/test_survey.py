@@ -168,3 +168,29 @@ def test_land_use_release():
             "landuse_dates", PERIODS
         )
         assert all(x["features"] for x in case["landuse"])
+
+
+def test_full_release():
+    from collections import Counter
+
+    coverage = json.loads((PUBLIC / "coverage.geojson").read_bytes())["features"]
+    catalogue = json.loads((PUBLIC / "catalogue.json").read_bytes())
+    summary = json.loads((PUBLIC / "summary.json").read_bytes())
+    sources = json.loads((PUBLIC / "sources.json").read_bytes())
+    zips = [r for r in sources if r["url"].endswith(".zip")]
+    assert len({r["url"] for r in zips}) == summary["archives"] == 98 * 12
+    assert sum(r["bytes"] for r in zips) == summary["archive_bytes"]
+    assert all(len(r["sha256"]) == 64 for r in sources)
+    assert all(
+        f["properties"]["state"] == "complete" and f["properties"]["checks"] == 8
+        for f in coverage
+    )
+    assert summary["complete"] == len(coverage)
+    assert sum(f["properties"]["accepted"] for f in coverage) == sum(
+        v for k, v in summary["accepted_by_year"].items() if int(k) < 2014
+    )
+    assert Counter(r["status"] for r in catalogue) == summary["reviewed_cases"]
+    for r in catalogue:
+        assert bool(r["model"]) == (r["source"] == "detection")
+        if r["model"]:
+            assert r["model"]["year"] in YEARS and 0 <= r["model"]["trees"] <= 1

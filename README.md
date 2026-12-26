@@ -26,7 +26,7 @@ No observed shape establishes a buried structure, archaeological discovery, mone
 
 ## Coverage and data
 
-The survey uses 98 MA 41 sheets intersecting all 23 districts. The search mask extends at most 250 m across the city boundary where a sheet and vegetation data continue. Coverage polygons follow the city boundary. The first pass used 1956 and 1992 across the city, with separate 1938 and recent overview mosaics (716 tiles per mosaic). Full-resolution files have now been processed for 1938, 1956, 1992 and 2025 on every sheet. Full processing adds every date below and both elevation models. Open **Layers → Coverage** and select a sheet to check its processed years and alignment tests. Blank patches, especially in 1938, can occur within a delivered sheet. A processed sheet does not mean every candidate has been manually reviewed.
+The survey uses 98 MA 41 sheets intersecting all 23 districts. The search mask extends at most 250 m across the city boundary where a sheet and vegetation data continue. Coverage polygons follow the city boundary. The first pass used 1956 and 1992 across the city, with separate 1938 and recent overview mosaics (716 tiles per mosaic). All 98 sheets have been processed for all ten dates and both elevation models. The 1,176 original archives total 25,105,978,711 bytes. The local audit rechecked every archive against its download digest. Open **Layers → Coverage** and select a sheet to check its processed years and alignment tests. Blank patches, especially in 1938, can occur within a delivered sheet. A processed sheet does not mean every candidate has been manually reviewed.
 
 | Survey data | Nominal sampling in the downloaded examples |
 |---|---|
@@ -41,6 +41,28 @@ The map overlays include the Generalstadtplan of 1904 and 1912 and the war damag
 * Download [CSV](https://norpol.github.io/vienna-lost-places/places.csv), [GeoJSON](https://norpol.github.io/vienna-lost-places/places.geojson), [GeoPackage](https://norpol.github.io/vienna-lost-places/places.gpkg) or [bilingual JSON](https://norpol.github.io/vienna-lost-places/catalogue.json). Coordinates are WGS 84. Each row has an observation, interpretation, source links, a search term and nearby municipal IDs.
 * Inspect [sheet coverage](https://norpol.github.io/vienna-lost-places/coverage.geojson), [registration diagnostics](https://norpol.github.io/vienna-lost-places/alignment.json) and [input URLs, retrieval times, sizes and SHA-256 digests](https://norpol.github.io/vienna-lost-places/sources.json). These are snapshots. Mutable city endpoints can change.
 * The editable [catalogue](data/places.json) contains only reviewed public cases. The unfiltered model queue and precise sensitive locations are excluded from Git and Pages.
+
+## Survey results
+
+The [aggregate report](https://norpol.github.io/vienna-lost-places/summary.json) counts 21,059 detector responses after merging nearby detections on each sheet. There are 5,778 rectangles and 15,281 lines. Of these, 20,717 lie within the city boundary. Another 342 lie in the buffer. A line through a wood can be a present-day road. A rectangle can be a tree shadow.
+
+The final visual screening queue contains 211 rectangles and 33 lines. It includes rectangles at least 19 m long with at least 70% nearby tree cover, repeated rectangles with at least 50% cover and lines detected in at least four years with at least 65% cover. Earlier exploratory reviews and control sites supplement that selection. Most of the raw detections have not been individually researched. Publication requires a separate historical review.
+
+| Survey year | Sheets passing the shift check against 2025, out of 98 |
+|---|---:|
+| 1938 | 0 |
+| 1956 | 1 |
+| 1961 | 1 |
+| 1971 | 6 |
+| 1976 | 5 |
+| 1981 | 50 |
+| 1986 | 62 |
+| 1992 | 28 |
+| 2024 | 98 |
+
+**Positional limits matter.** Only 153 of the 784 historical comparisons passed the automatic correction test. In particular, keep the 1938 comparison at landscape scale. The photographs and plans in the viewer retain the city's own georeferencing. Shift corrections affect the analytical grid. Neither an unverified shift nor an apparent overlap can establish the position of a buried wall.
+
+In the exports `model` gives the detector response at the selected point. Length and width are in metres. For line responses, the nominal width is a sampling parameter. The tree fraction describes the surrounding sample window in the 2023 vegetation layer, and `height_m` is median surface minus ground elevation. The response year can differ from the first and last dates identified by eye.
 
 ## Method
 

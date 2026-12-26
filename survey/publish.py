@@ -2,6 +2,8 @@
 
 import json
 import re
+from collections import Counter
+from math import hypot
 from pathlib import Path
 from urllib.parse import quote, quote_plus
 
@@ -18,6 +20,7 @@ from .history import render_plans, source
 from .landuse import fileinfo, timeline
 from .library import LIB
 from .review import join
+from .screen import prioritize
 from .sources import RECEIPTS, WORK, YEARS, boundaries, save, sheets
 
 PUBLIC = Path("web/public")
@@ -42,6 +45,38 @@ def check(r):
     return r
 
 
+def detection(r):
+    """Match a public locator to its own model response within 1 m."""
+    if r["source"] != "detection":
+        return None
+    f = OUTPUT / f"{r['sheet']}.json"
+    if not f.exists():
+        return None
+    candidates = json.loads(f.read_bytes())["proposals"]
+
+    def distance(x):
+        return hypot((x["lon"] - r["lon"]) * 74200, (x["lat"] - r["lat"]) * 111200)
+
+    nearest = min(candidates, key=distance, default=None)
+    if nearest is None or distance(nearest) > 1:
+        return None
+    return {
+        k: nearest[k]
+        for k in [
+            "kind",
+            "year",
+            "years",
+            "length",
+            "width",
+            "trees",
+            "height_m",
+            "relief",
+            "correlation",
+            "score",
+        ]
+    }
+
+
 def catalogue():
     cases = [check(r) for r in json.loads(CATALOG.read_bytes())]
     expected = set()
@@ -62,6 +97,7 @@ def catalogue():
                 label="Wienbibliothek · " + r["query"], url=LIB + quote_plus(r["query"])
             )
         )
+        r["model"] = detection(r)
         r["landuse"] = timeline(r)
         r["plans"] = render_plans(r, PUBLIC / "plans")
         for year in r["plans"]:
@@ -118,6 +154,7 @@ def catalogue():
             for key in ["title", "observation", "context"]:
                 props[key + "_" + l] = p[key][l]
         props["citations"] = " | ".join(k["url"] for k in p["sources"])
+        props["model"] = json.dumps(p["model"]) if p["model"] else None
         props["landuse"] = json.dumps(p["landuse"], ensure_ascii=False)
         props["nearby_60m"] = json.dumps(p["hits"])
         rows.append(props)
@@ -149,10 +186,19 @@ def public_receipt(name):
 def coverage():
     city = boundaries().union_all()
     index = []
+    detected = Counter()
+    screened = Counter()
+    shifts = Counter()
     for s, row in sheets().iterrows():
         file = OUTPUT / f"{s}.json"
         d = json.loads(file.read_bytes()) if file.exists() else {}
         years = d.get("years", [])
+        for candidate in d.get("proposals", []):
+            detected[candidate["kind"]] += 1
+            if prioritize(candidate):
+                screened[candidate["kind"]] += 1
+        for year, result in d.get("registration", {}).items():
+            shifts[year] += int(result["accepted"])
         tests = [v for k, v in d.get("registration", {}).items() if int(k) < 2014]
         passed = sum(t["accepted"] for t in tests)
         detail = len(years) == 10 and all(
@@ -182,7 +228,7 @@ def coverage():
             for f in sorted(OUTPUT.glob("*.json"))
         },
     )
-    # No image observations, private search strings or individual coordinates in this manifest.
+    # Only citywide assets and deliberately public study windows belong here.
     receipt = []
     for f in sorted(RECEIPTS.glob("*.json")):
         if public_receipt(f.name):
@@ -201,6 +247,25 @@ def coverage():
                 raise ValueError("Stale plan " + r["id"])
             receipt.append(meta)
     save(PUBLIC / "sources.json", receipt)
+    zips = [r for r in receipt if r["url"].endswith(".zip")]
+    save(
+        PUBLIC / "summary.json",
+        dict(
+            sheets=len(index),
+            complete=int((grid.state == "complete").sum()),
+            archives=len(zips),
+            archive_bytes=sum(r["bytes"] for r in zips),
+            area_km2=round(city.area / 1e6, 3),
+            buffer_m=250,
+            accepted_by_year=dict(sorted(shifts.items())),
+            detections=detected,
+            visual_queue=screened,
+            reviewed_cases=Counter(
+                r["status"]
+                for r in json.loads((PUBLIC / "catalogue.json").read_bytes())
+            ),
+        ),
+    )
     print(len(index), grid.state.value_counts().to_dict(), len(receipt))
     bounds = {}
     for year in (1938, 2025):
