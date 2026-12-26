@@ -10,12 +10,15 @@ Vergleiche Wiener Luftbilder von 1938 bis 2025. Der Regler trennt die beiden Bil
 
 | Case | What changed | What the records establish |
 |---|---|---|
+| [Breitenlee roof and circle](https://norpol.github.io/vienna-lost-places/?place=breitenlee&a=1986&b=2025) | A rectangular roof about 40 m long appears beside a circle in 1981, 1986 and 1992. Trees now occupy the plot. | The municipal code changes from HG in 1994 to UN in 1997. The 2007/08 survey already records woodland. The operator and use remain open. An early 1980s building file could resolve this. |
 | [Laaer Wald loop](https://norpol.github.io/vienna-lost-places/?place=laaer-schleife&a=1956&b=2025) | A line bends around a plot in 1956 and 1961. A different layout appears in 1971. | The [municipal history](https://www.geschichtewiki.wien.gv.at/Laaer_Wald) records planting 270,000 trees in 1956–70. The loop itself remains unidentified. A forestry working plan could distinguish a nursery track from a plot boundary. |
 | [Wienerberg roofs](https://norpol.github.io/vienna-lost-places/?place=wienerberg&a=1956&b=2025) | Parallel roofs in 1938, 1956 and 1961 give way to open ground by 1971 and trees by 1992. | The [brickworks](https://www.geschichtewiki.wien.gv.at/Wienerberger_Ziegelfabrik) closed in the 1960s. A works inventory could establish the individual buildings' uses. |
 | [Diagonal in the plantation](https://norpol.github.io/vienna-lost-places/?place=waldpfad&a=1986&b=2025) | A narrow line visible in 1986 and partly in 1992 lies under today's canopy. | No specific identification in the checked material. A gap in planting would look much like a footpath. |
 | [Danube bank](https://norpol.github.io/vienna-lost-places/?place=donauufer&a=1938&b=1956) | A bright strip in 1938 disappears by 1956. | The [1912 plan](web/public/plans/donauufer-1912.jpg) marks a municipal bath at the spot. Its two wings share this alignment. The specific object in 1938 remains uncertain. |
 | [Donauparkhalle](https://norpol.github.io/vienna-lost-places/?place=donauparkhalle&a=1986&b=1992) | The hall is missing in 1992. | A [recorded demolition](https://www.geschichtewiki.wien.gv.at/Donauparkhalle) after the 1990/91 season independently checks the date interval. |
 | [Hauptallee](https://norpol.github.io/vienna-lost-places/?place=hauptallee&a=2024&b=2025) | The avenue appears to disappear in the leafy view. | Seasonal foliage can hide a road that still exists. |
+
+**Floridsdorf, district-level note.** A row of buildings visible in 1938 has been replaced by plots by 1956. The municipal housing authority documents a former barracks complex and subsequent redevelopment. The detailed comparison stays in the private research notes.
 
 **Simmering, district-level note.** Rows of buildings seen in 1956 and 1961 disappear by 1971. Trees later cover much of the site. The 1904, 1912 and circa 1946 plans identify a depot here. The city describes postwar use as refugee accommodation and demolition in the 1960s. Assignment of a particular building remains open. Precise location, images and notes stay out of public releases.
 
@@ -45,7 +48,7 @@ The map overlays include the Generalstadtplan of 1904 and 1912 and the war damag
 2. **Check alignment.** Compare contrast-normalized patches at 100 m intervals with the latest processed photo. Reject weak or ambiguous matches. Hold out every fourth match, estimate inliers with RANSAC and apply only a median translation. Require at least 12 matches, 8 training inliers, a shift of at most 8 m and median held-out error at most 3 m. Failed comparisons retain their original world coordinates and receive no alignment bonus. A null error means insufficient evidence. A sheet-wide shift cannot correct local distortions.
 3. **Detect and rank.** Extract bright convex four-sided contours and line segments at least 75 m long. Require at least 70% vegetation outside a 3 m building margin in a neighbourhood. Reject patches with image correlation above 0.4. Rank by size, shape, tree cover, visual change, registration and local terrain variation. Combine detections of the same type within 12 m on one sheet. Compare ground and surface heights where the grids coincide. The rank prioritizes visual review and has no probabilistic interpretation.
 4. **Verify.** Compare the source images at equal scale, examine relief, and look for contrary evidence in the second modern season. Adjacent plots, sports markings, tree shadows and seasonal canopy are common confounders. The atlas distinguishes model leads, contextual comparisons and controls. A single-date sighting is labelled. No precision or recall estimate is implied.
-5. **Check records.** Query seven Vienna cultural layers within 60 m of each point. These cover finds, archaeological observations, roads and dating, historic gardens, water mains and water bodies. Names and object IDs appear in the export. Proximity alone does not establish identity. Check the federal list by text, read relevant municipal histories and search the Wienbibliothek catalogue. Catalogue links are search aids. The search did not exhaust unpublished files, building plans or newspaper collections.
+5. **Check records.** Query eight Vienna cultural layers within 60 m of each point. These cover finds, archaeological observations, roads and dating, historic gardens, water mains, water bodies and 15,597 geolocated entries from Wien Geschichte Wiki. Layer names and object IDs appear in the export. Locate each comparison centre in five municipal land-use inventories from 1991 to 2024. The Breitenlee sequence includes seven additional inventories. Original codes are specific to their edition and refer to larger polygons. The records do not date removal of a specific building. Proximity alone does not establish identity. Check the federal list by text, read relevant municipal histories and search the Wienbibliothek catalogue. Catalogue links are search aids. The search did not exhaust unpublished files, building plans or newspaper collections.
 
 | Status | Meaning |
 |---|---|
@@ -70,7 +73,7 @@ Set `LIVE=1` to test with municipal tiles. Set `SITE=https://norpol.github.io/vi
 
 ## Reproduce the survey
 
-Tested with Python 3.12. Run from the repository root. Full downloads are tens of GB and can take hours. The first five sheets cover the original case areas. The Wienerberg case also needs sheet 45_3. Acquisition is cached under `work/`.
+Tested with Python 3.12. Run from the repository root. Full downloads are tens of GB and can take hours. The first five sheets cover the original case areas. The Wienerberg and Breitenlee cases also need sheets 45_3 and 27_3. Acquisition is cached under `work/`.
 
 ```sh
 python3 -m venv .venv
@@ -80,8 +83,9 @@ python -m pytest -q
 python -m survey.context
 python -m survey.overview
 python -m survey.history
+python -m survey.landuse
 python -m survey.sources 5
-python -m survey.analysis --fetch --sheet 45_3
+python -m survey.analysis --fetch --sheet 45_3 27_3
 python -m survey.analysis
 python -m survey.review
 ```
@@ -90,7 +94,7 @@ To cache all raw data in a resumable pool, use `python -m survey.acquire` follow
 
 For a lower-storage option covering all sheets use `python -m survey.analysis --fetch` and repeat `python -m survey.review`. Add `--evict` to the fetch command to discard downloaded archives after scoring each completed sheet. Keep or retrieve the source sheets for new evidence crops. Open `work/review.gpkg` locally in QGIS. While archives are cached, `python -m survey.screen` produces private contact sheets for repeat patterns and long, tree-covered rectangles. Consult named histories with `python -m survey.archive Laaer_Wald Wienerberger_Ziegelfabrik` and repeat the catalogue searches with `python -m survey.library`.
 
-Edit only reviewed, non-sensitive entries in `data/places.json`. Regenerate changed crops by moving stale images out of `web/public/evidence` before running `python -m survey.evidence`. Then run `python -m survey.history` and `python -m survey.publish`, the tests and the web build. Publishing uses the local analysis state, so a subset run produces a subset coverage report.
+Edit only reviewed, non-sensitive entries in `data/places.json`. Regenerate changed crops by moving stale images out of `web/public/evidence` before running `python -m survey.evidence`. Then run `python -m survey.history`, `python -m survey.landuse` and `python -m survey.publish`, the tests and the web build. Publishing uses the local analysis state, so a subset run produces a subset coverage report.
 
 ## Sources and rights
 

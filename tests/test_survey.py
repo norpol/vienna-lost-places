@@ -149,3 +149,22 @@ def test_resume_queue(monkeypatch, tmp_path):
         ("b", 1938),
         ("b", 2025),
     ]
+
+
+def test_land_use_release():
+    from survey.landuse import PERIODS
+
+    public = json.loads((PUBLIC / "catalogue.json").read_bytes())
+    urls = {
+        r["url"]
+        for r in json.loads((PUBLIC / "sources.json").read_bytes())
+        if "REALNUT" in r["url"]
+    }
+    assert urls == {
+        timeline["source"] for case in public for timeline in case["landuse"]
+    }
+    for case in public:
+        assert [x["year"] for x in case["landuse"]] == case.get(
+            "landuse_dates", PERIODS
+        )
+        assert all(x["features"] for x in case["landuse"])

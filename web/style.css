@@ -458,6 +458,8 @@ dialog p {
   font-size: 23px;
 }
 #layerpanel {
+  max-height: calc(100% - 112px);
+  overflow: auto;
   position: absolute;
   bottom: 83px;
   left: 22px;
@@ -665,4 +667,22 @@ dialog .back button {
   margin: -10px !important;
   font-size: 10px;
   border-width: 1px;
+}
+
+.uses {
+  border-block: 1px solid #d6dbd5;
+  padding: 14px 0;
+  margin-bottom: 12px;
+}
+.uses summary {
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 650;
+}
+.uses a {
+  font-size: 13px;
+}
+.uses small {
+  font-size: 10px;
+  letter-spacing: 0;
 }

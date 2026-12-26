@@ -1,5 +1,54 @@
 [
   {
+    "id": "breitenlee",
+    "sheet": "27_3",
+    "lon": 16.493516,
+    "lat": 48.258623,
+    "span": 410,
+    "public": true,
+    "district": 22,
+    "kind": "building",
+    "status": "unmatched",
+    "confidence": "medium",
+    "first": 1981,
+    "last": 1992,
+    "after": 2024,
+    "title": {
+      "en": "The roof and circle in Breitenlee",
+      "de": "Dach und Kreis in Breitenlee"
+    },
+    "observation": {
+      "en": "The field at the centre is open in 1976. A bright rectangular roof about 40 m long appears beside a circle in 1981. Both are distinct in 1986 and 1992. Small dark marks repeat across the roof. In 2024 and 2025 a strip of woodland separates two housing developments here.",
+      "de": "1976 ist das Feld in der Mitte offen. 1981 erscheint neben einem Kreis ein rund 40 m langes, helles rechteckiges Dach. Beide Formen sind 1986 und 1992 deutlich zu sehen. Kleine dunkle Punkte wiederholen sich auf dem Dach. 2024 und 2025 trennt hier ein Waldstreifen zwei Wohnanlagen."
+    },
+    "context": {
+      "en": "The 1912 plan shows agricultural parcels. The city recorded HG in 1991 and 1994, then UN in 1997. By the 2007/08 survey the land was classified as forest. These dates describe the plot, so the exact year of removal is still open. The checked histories and inventories leave the former operator and purpose unresolved. A building permit or business directory from 1981–92 could identify the complex. The terrain model gives no clear indication that it survives.",
+      "de": "Der Plan von 1912 zeigt landwirtschaftliche Parzellen. Die Stadt verzeichnet 1991 und 1994 das Kürzel HG, 1997 dann UN. Schon 2007/08 gilt die Fläche als Wald. Die Angaben betreffen das Grundstück. Das genaue Abbruchjahr bleibt offen. Betreiber und Zweck bleiben in den geprüften Quellen ungeklärt. Ein Bauakt oder ein Branchenverzeichnis aus den Jahren 1981–1992 könnte die Anlage benennen. Im Geländemodell ist kein eindeutiger Rest erkennbar."
+    },
+    "query": "Pelargonienweg Betrieb",
+    "articles": [
+      "Pelargonienweg",
+      "Fuchsienweg",
+      "Breitenlee_(Ort)"
+    ],
+    "source": "detection",
+    "reading": null,
+    "landuse_dates": [
+      1981,
+      1985,
+      1991,
+      1994,
+      1997,
+      2001,
+      2003,
+      2005,
+      200708,
+      2009,
+      2012,
+      2024
+    ]
+  },
+  {
     "id": "laaer-schleife",
     "sheet": "45_4",
     "lat": 48.161939,

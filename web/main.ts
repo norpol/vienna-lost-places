@@ -23,6 +23,11 @@ type Place = {
   source: string;
   hits: Record<string, string>;
   plans: number[];
+  landuse: {
+    year: number;
+    source: string;
+    features: { id: number; label: string; code: string }[];
+  }[];
   sources: { label: string; url: string }[];
 };
 const $ = <T extends HTMLElement = HTMLElement>(id: string) =>
@@ -516,11 +521,30 @@ function openPlace(p: Place, preserve = false) {
       ? Object.entries(p.hits)
           .map(([k, v]) => k + " #" + v)
           .join(", ")
-      : t(
-          "no nearby record in seven layers",
-          "kein Treffer in sieben Ebenen",
-        )) +
+      : t("no nearby record in eight layers", "kein Treffer in acht Ebenen")) +
+    '</p><details class="uses"><summary>' +
+    t("Land use at the centre", "Nutzung in der Bildmitte") +
+    '</summary><p class="meta">' +
+    t(
+      "Original municipal codes and labels. These describe the wider parcel. A path within a forest may be classified as woodland.",
+      "Originale Kürzel und Bezeichnungen der Stadt für die umgebende Fläche. Ein Weg im Wald kann als Wald erfasst sein.",
+    ) +
     "</p>" +
+    p.landuse
+      .map(
+        (q) =>
+          '<a rel="noopener" target="_blank" href="' +
+          q.source +
+          '">' +
+          (q.year === 200708 ? "2007/08" : q.year) +
+          " · " +
+          (q.features
+            .map((f) => (f.label || f.code) + " <small>#" + f.id + "</small>")
+            .join(", ") || t("No polygon", "Keine Fläche")) +
+          " ›</a>",
+      )
+      .join("") +
+    "</details>" +
     p.sources
       .map(
         (s) =>
@@ -609,6 +633,13 @@ function info() {
       t(
         "Parallel roofs are visible in 1956 and 1961. By 1971 the rows have disappeared. Trees cover much of the site in recent images. City plans and municipal history identify a former depot, later used for refugee accommodation and largely demolished in the 1960s. Individual buildings remain unattributed. We withhold the precise location.",
         "1956 und 1961 sind parallele Dächer erkennbar. 1971 fehlen die Reihen. Heute bedecken Bäume einen großen Teil der Fläche. Stadtpläne und Stadtgeschichte belegen ein ehemaliges Depot, das später als Flüchtlingslager diente und in den 1960er-Jahren großteils abgetragen wurde. Die einzelnen Gebäude bleiben ungeklärt. Die genaue Lage bleibt unveröffentlicht.",
+      ) +
+      "</p><h3>" +
+      t("District note · Floridsdorf", "Bezirkshinweis · Floridsdorf") +
+      "</h3><p>" +
+      t(
+        "A second set of parallel roofs appears in 1938. The site has been divided into smaller plots by 1956. The municipal housing authority records barracks built in 1933 and the later redevelopment of the site. The precise location is withheld.",
+        "Weitere parallele Dächer sind 1938 zu erkennen. 1956 ist die Fläche kleinteilig parzelliert. Wiener Wohnen dokumentiert 1933 errichtete Baracken und die spätere Neubebauung des Areals. Die genaue Lage bleibt unveröffentlicht.",
       ) +
       '</p><div class="downloads">' +
       [

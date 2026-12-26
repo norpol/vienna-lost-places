@@ -25,6 +25,7 @@ INVENTORY = [
     "HISTWASSERLTGOGD",
     "HISTGEWAESSEROGD",
     "ARCHAEODATIERUNGOGD",
+    "KULTURWIKIOGD",
 ]
 TO_GPS = Transformer.from_crs(31256, 4326, always_xy=True)
 TO_LOCAL = Transformer.from_crs(4326, 31256, always_xy=True)

@@ -15,6 +15,7 @@ from .analysis import OUTPUT
 from .archive import WIKI
 from .context import INVENTORY
 from .history import render_plans, source
+from .landuse import fileinfo, timeline
 from .library import LIB
 from .review import join
 from .sources import RECEIPTS, WORK, YEARS, boundaries, save, sheets
@@ -61,6 +62,7 @@ def catalogue():
                 label="Wienbibliothek · " + r["query"], url=LIB + quote_plus(r["query"])
             )
         )
+        r["landuse"] = timeline(r)
         r["plans"] = render_plans(r, PUBLIC / "plans")
         for year in r["plans"]:
             maps.add(PUBLIC / "plans" / f"{r['id']}-{year}.jpg")
@@ -116,6 +118,7 @@ def catalogue():
             for key in ["title", "observation", "context"]:
                 props[key + "_" + l] = p[key][l]
         props["citations"] = " | ".join(k["url"] for k in p["sources"])
+        props["landuse"] = json.dumps(p["landuse"], ensure_ascii=False)
         props["nearby_60m"] = json.dumps(p["hits"])
         rows.append(props)
     df = gpd.GeoDataFrame(rows, geometry=frame.geometry, crs=4326)
@@ -185,6 +188,11 @@ def coverage():
         if public_receipt(f.name):
             receipt.append(json.loads(f.read_bytes()))
     for r in json.loads((PUBLIC / "catalogue.json").read_bytes()):
+        for check in r["landuse"]:
+            name, _, tag = fileinfo(r, check["year"])
+            receipt.append(
+                json.loads((RECEIPTS / (name + tag + ".json.json")).read_bytes())
+            )
         for year in r["plans"]:
             meta = json.loads(
                 (RECEIPTS / f"plan-{r['id']}-{year}.png.json").read_bytes()

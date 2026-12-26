@@ -81,6 +81,8 @@ try {
     await page.locator(".row").first().click();
     await page.waitForSelector(".gallery");
     assert.equal(await page.locator(".gallery .photo").count(), 11);
+    await page.locator(".uses summary").click();
+    assert.ok((await page.locator(".uses a").count()) >= 5);
     await page.locator(".plans button").first().click();
     assert.match(
       await page.locator("dialog img").getAttribute("src"),
